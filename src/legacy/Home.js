@@ -25,7 +25,7 @@ import OnboardingCard from "./OnboardingCard";
 import "./Home.css";
 import "./Homeextras.css";
 import ChristmasFX, { useHolidaySeason, useIsHoliday } from "./ChristmasFX";
-import AnnouncementBanner from "./announcement";
+import ChristmasBG from "./ChristmasBG";
 
 const ProfileSidePanel = lazy(() => import("./ProfileSidePanel"));
 const SidePanel = lazy(() => import("./SidePanel"));
@@ -1089,12 +1089,10 @@ export default function Home({
 
   return (
     <div className={`app-shell${holidayOn ? " christmas-mode" : ""}`}>
-      <div className="bg-scene" aria-hidden="true" />
+      {/* Full-page procedural winter forest */}
+      <ChristmasBG />
 
-      {/* 🌲🌙 Poore page ka background: barfili raat, jungle, cabin — code se, asli physics */}
-      {/* v6: page ka background ab simple (brand cream) + sirf barf — ChristmasBG scene band */}
-
-      {/* ❄️💡🎄 Barf + jamna + lights ki ladi + ornaments — ek canvas, asli physics */}
+      {/* Foreground snowfall and physics */}
       {holidayOn && <ChristmasFX />}
 
       <Sidebar
@@ -1195,8 +1193,6 @@ export default function Home({
         <main className="page-content">
           <h1 className="sr-only">Sharx — Play Free Online Games</h1>
 
-          {/* 🎅🎁 Christmas banner (off-season: purana banner) */}
-          <AnnouncementBanner />
 
           <OnboardingCard
             onOpenProfile={handleOpenProfileFromOnboarding}
