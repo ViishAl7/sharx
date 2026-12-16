@@ -1,10 +1,15 @@
 "use client";
 
+// src/legacy/Homerows.js — SHARX · Christmas · RowCard
+// Hover preview video · Snowflake hover badge · Gold rank · Fallback image
+
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { GAMES_BASE } from "../config";
 
+/* ─────────────────────────────────────────────
+   UTILITIES
+───────────────────────────────────────────── */
 const slugify = (title = "") =>
   String(title)
     .toLowerCase()
@@ -13,21 +18,52 @@ const slugify = (title = "") =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 
+/* Skip preview video for very high feedRank (premium/promoted slots) */
 function getPreviewVideoUrl(game) {
   if (!game?.id) return "";
   if (typeof game.feedRank === "number" && game.feedRank >= 100) return "";
-  return `${GAMES_BASE.replace(/\/+$/, "")}/preview/${encodeURIComponent(game.id)}`;
+  return `${GAMES_BASE.replace(/\/+$/, "")}/preview/${encodeURIComponent(
+    game.id
+  )}`;
 }
 
 const HOVER_DELAY = 300;
 
+/* ─────────────────────────────────────────────
+   RANK BADGE — gold "gift tag" style
+   Defined at module scope so React reuses the same object reference
+   for every rendered card (no per-render allocation).
+───────────────────────────────────────────── */
+const RANK_STYLE = {
+  position: "absolute",
+  left: "10px",
+  bottom: "10px",
+  padding: "3px 8px",
+  borderRadius: "100px",
+  background: "var(--xmas-gold, #FFD966)",
+  color: "var(--ink, #1B2A41)",
+  border: "2px solid var(--ink, #1B2A41)",
+  boxShadow: "1.5px 1.5px 0 var(--ink, #1B2A41)",
+  fontSize: "10px",
+  fontWeight: 800,
+  fontFamily: "inherit",
+  letterSpacing: "0.04em",
+  lineHeight: 1.2,
+  zIndex: 2,
+  pointerEvents: "none",
+  whiteSpace: "nowrap",
+};
+
+/* ─────────────────────────────────────────────
+   ROW CARD
+───────────────────────────────────────────── */
 export const RowCard = React.memo(function RowCard({
   game,
   index = 0,
   animate = false,
   onNavigate,
 }) {
-  /* loaded state only for fade-in smoothness, does NOT hide the image */
+  /* Video fade-in state (image stays visible until video is ready) */
   const [videoReady, setVideoReady] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
@@ -38,14 +74,17 @@ export const RowCard = React.memo(function RowCard({
   const title = String(game?.title || "Untitled");
   const category = game?.category || "";
 
+  /* ── Preview video URL (memoised) ── */
   const previewSrc = useMemo(() => getPreviewVideoUrl(game), [game]);
 
+  /* ── Fallback SVG (inline data URI) — used if thumb fails to load ── */
   const fallbackSrc = useMemo(() => {
     const safeTitle = title.slice(0, 18).replace(/[<>&"']/g, "");
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="100%" height="100%" fill="#FFF6D9"/><text x="50%" y="50%" font-family="Arial" font-size="20" fill="#1B2A41" text-anchor="middle" dy=".3em">${safeTitle}</text></svg>`;
     return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
   }, [title]);
 
+  /* ── Image error → swap to fallback SVG ── */
   const handleImageError = useCallback(
     (event) => {
       event.currentTarget.srcset = "";
@@ -54,6 +93,8 @@ export const RowCard = React.memo(function RowCard({
     [fallbackSrc]
   );
 
+  /* ── Click: SPA modal open. Middle-click / ctrl / meta / shift →
+         let the browser do its default (new tab, etc.) ── */
   const handleClick = useCallback(
     (event) => {
       if (
@@ -71,6 +112,7 @@ export const RowCard = React.memo(function RowCard({
     [onNavigate]
   );
 
+  /* ── Hover → delayed video preview ── */
   const handleMouseEnter = useCallback(() => {
     if (!previewSrc || videoFailed) return;
     hoverTimerRef.current = window.setTimeout(() => {
@@ -98,14 +140,22 @@ export const RowCard = React.memo(function RowCard({
     setVideoReady(false);
   }, []);
 
+  const handleVideoCanPlay = useCallback(() => {
+    setVideoReady(true);
+  }, []);
+
+  /* ── Derived flags ── */
   const imgSrc = game?.thumb || fallbackSrc;
   const showVideo = isHovering && !!previewSrc && !videoFailed;
-  const isAboveFold = index < 2;
-  const showRank = animate && index < 12;
+  const isAboveFold = index < 2; /* first 2 cards eager-load the image */
+  const showRank = animate && index < 12; /* rank badge on first 12 cards */
+  const gameUrl =
+    game?.id != null ? `/game/${game.id}-${slugify(title)}` : "#";
 
+  /* ── Card body (thumb + meta) ── */
   const body = (
     <div
-      className="row-card"
+      className={`row-card${animate ? " card-anim" : ""}`}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
@@ -130,31 +180,33 @@ export const RowCard = React.memo(function RowCard({
         {showVideo && (
           <video
             ref={videoRef}
-            className="row-card-video"
+            className={`row-card-video${videoReady ? " is-ready" : ""}`}
             src={previewSrc}
             muted
             loop
             playsInline
             autoPlay
             preload="none"
-            onCanPlay={() => setVideoReady(true)}
+            onCanPlay={handleVideoCanPlay}
             onError={handleVideoError}
-            style={{ opacity: videoReady ? 1 : 0 }}
           />
         )}
 
+        {/* Gold rank badge — first 12 cards only, on animated lists */}
         {showRank && (
-          <span className="row-card-rank" aria-hidden="true">
+          <span className="row-card-rank" aria-hidden="true" style={RANK_STYLE}>
             #{String(index + 1).padStart(2, "0")}
           </span>
         )}
 
+        {/* Play icon — appears on hover (desktop only) */}
         <div className="row-card-play" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M8 5v14l11-7z" />
           </svg>
         </div>
 
+        {/* Category chip — top-left, on hover */}
         {category ? (
           <span className="row-card-chip" aria-hidden="true">
             {category}
@@ -162,44 +214,21 @@ export const RowCard = React.memo(function RowCard({
         ) : null}
       </div>
 
-      <div className="row-card-title" title={title}>
-        {title}
-      </div>
+      <div className="row-card-title">{title}</div>
     </div>
   );
 
-  const wrapperClass = `row-card-link${animate ? " card-anim" : ""}`;
-
-  /* ─── no id → clickable div (keyboard accessible) ─── */
-  if (game?.id == null) {
-    return (
-      <div
-        className={wrapperClass}
-        role="button"
-        tabIndex={0}
-        onClick={onNavigate}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            onNavigate?.();
-          }
-        }}
-        aria-label={`Play ${title}`}
-      >
-        {body}
-      </div>
-    );
-  }
-
   return (
-    <Link
-      href={`/game/${encodeURIComponent(game.id)}-${slugify(title)}`}
-      prefetch={false}
-      className={wrapperClass}
+    <a
+      href={gameUrl}
+      className="row-card-link"
       onClick={handleClick}
       aria-label={`Play ${title}`}
+      draggable={false}
     >
       {body}
-    </Link>
+    </a>
   );
 });
+
+export default RowCard;

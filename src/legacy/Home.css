@@ -1,17 +1,21 @@
-/* ════════════════════════════════════════════════════════════════════
-   SHARX HOME — Crayon · Clean · Fast · Smooth  (performance build)
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   SHARX HOME â€” CHRISTMAS EDITION
+   Crayon Â· Clean Â· Fast Â· Smooth Â· Festive Â· Realistic Snow
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   What's new vs previous build:
+   - Full Christmas visual theme (winter night sky, snow-capped panels,
+     frosted glass topbar, festive buttons, hanging ornaments, fairy
+     lights garland, canvas-backed realistic snowfall)
+   - All previous perf optimisations preserved (skeleton opacity pulse,
+     no will-change on buttons, no footer rise, lite-mode guards)
+   - html.lite = weak phones: snow-particles reduced, ornament sway off,
+     backdrop-filter off, still looks Christmas but no heavy effects
+   - html.christmas = always set by Home.js for this season
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
-   What changed vs the old file:
-   - Page is visible immediately (old one stayed opacity:0 until JS finished)
-   - Skeleton loaders use opacity pulse (old one repainted every frame)
-   - Removed will-change / speckle overlays from the circle buttons
-   - Removed footer slide-in animation
-   - Feedback floating button styles live here (popup CSS loads lazily)
-   - html.lite  = weak phones: decorative animations / effects switched off
-════════════════════════════════════════════════════════════════════ */
-
-/* ════════════ TOKENS ════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â• TOKENS â•â•â•â•â•â•â•â•â•â•â•â• */
 :root {
+  /* base crayon palette (kept â€” original sharx identity) */
   --blue: #2E7FE8;
   --blue-deep: #1258B8;
   --blue-soft: #D4E5FF;
@@ -32,6 +36,7 @@
   --ink: #1B2A41;
   --ink-soft: #5A6B82;
   --ink-mute: #5E6D82;
+
   --sidebar-w: 248px;
   --topbar-h: 58px;
   --border: 2.5px solid var(--ink);
@@ -41,9 +46,27 @@
   --shadow-hover: 6px 6px 0 var(--ink);
   --ease-pop: cubic-bezier(0.34, 1.4, 0.4, 1);
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* â”€â”€ Christmas palette â”€â”€ */
+  --xmas-night: #0E1828;
+  --xmas-night-soft: #1B2942;
+  --xmas-snow: #FFFFFF;
+  --xmas-snow-cool: #EAF4FF;
+  --xmas-ice: #BFE3FF;
+  --xmas-ice-deep: #7FB8E8;
+  --xmas-gold: #FFD966;
+  --xmas-gold-warm: #FFB84D;
+  --xmas-gold-glow: rgba(255, 200, 100, 0.5);
+  --xmas-red: #E63946;
+  --xmas-red-deep: #B71C1C;
+  --xmas-berry: #D62828;
+  --xmas-green: #2D6A4F;
+  --xmas-green-bright: #52B788;
+  --xmas-holly: #1B4332;
+  --xmas-frost: rgba(191, 227, 255, 0.55);
 }
 
-/* ════════════ RESET ════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â• RESET â•â•â•â•â•â•â•â•â•â•â•â• */
 *,
 *::before,
 *::after {
@@ -90,8 +113,8 @@ textarea {
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(46, 127, 232, 0.25); border-radius: 100px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(46, 127, 232, 0.45); }
+::-webkit-scrollbar-thumb { background: rgba(46, 127, 232, 0.28); border-radius: 100px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(46, 127, 232, 0.5); }
 
 .sr-only {
   position: absolute;
@@ -105,8 +128,7 @@ textarea {
   border: 0;
 }
 
-/* ════════════ ANIMATIONS ════════════
-   (keyframes kept even if unused here — other CSS files may reference them) */
+/* â•â•â•â•â•â•â•â•â•â•â•â• ANIMATIONS â•â•â•â•â•â•â•â•â•â•â•â• */
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
 @keyframes fadeUp {
@@ -120,20 +142,9 @@ textarea {
   100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
-@keyframes shimmer {
-  0%   { background-position: -600px 0; }
-  100% { background-position: 600px 0; }
-}
-
-/* cheap loading animation: only opacity changes (GPU), no repaint */
 @keyframes skelPulse {
   0%, 100% { opacity: 1; }
   50%      { opacity: 0.45; }
-}
-
-@keyframes footerRise {
-  0%   { opacity: 0; transform: translate3d(0, 40px, 0); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @keyframes searchDrop {
@@ -146,18 +157,19 @@ textarea {
   35%           { transform: translateY(-6px) rotate(-8deg) scale(1.08); }
 }
 
-@keyframes crayonWiggle {
-  0%, 100% { transform: translateX(0) rotate(0); }
-  25%      { transform: translateX(-1px) rotate(-0.4deg); }
-  75%      { transform: translateX(1px) rotate(0.4deg); }
-}
-
 @keyframes fbBtnIn {
   from { opacity: 0; transform: translate3d(0, 12px, 0); }
   to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-/* ════════════ BACKGROUND ════════════ */
+/* Christmas additions */
+@keyframes xmasTwinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.92); }
+  50%      { opacity: 1; transform: scale(1.12); }
+}
+
+
+/* â•â•â•â•â•â•â•â•â•â•â•â• BACKGROUND â€” WINTER NIGHT SKY â•â•â•â•â•â•â•â•â•â•â•â• */
 .bg-scene {
   position: fixed;
   top: 0;
@@ -168,23 +180,30 @@ textarea {
   pointer-events: none;
   contain: strict;
   background:
-    radial-gradient(ellipse 70% 50% at 15% 10%, rgba(255, 246, 217, 0.55), transparent 65%),
-    radial-gradient(ellipse 60% 45% at 88% 15%, rgba(226, 248, 239, 0.5), transparent 65%),
-    radial-gradient(ellipse 65% 50% at 85% 90%, rgba(240, 233, 255, 0.5), transparent 65%),
-    linear-gradient(180deg, #FFFEFB 0%, #FDFAF3 100%);
+    /* warm fireplace glow â€” top left */
+    radial-gradient(ellipse 62% 45% at 14% 6%, rgba(255, 210, 130, 0.42), transparent 62%),
+    /* moonlight â€” top right */
+    radial-gradient(ellipse 55% 40% at 88% 12%, rgba(191, 227, 255, 0.5), transparent 65%),
+    /* evergreen hint â€” bottom right */
+    radial-gradient(ellipse 60% 52% at 92% 96%, rgba(82, 183, 136, 0.16), transparent 65%),
+    /* berry warmth â€” bottom left */
+    radial-gradient(ellipse 52% 42% at 4% 92%, rgba(230, 57, 70, 0.14), transparent 68%),
+    /* base cool winter gradient */
+    linear-gradient(180deg, #EDF4FC 0%, #E7F0FA 55%, #E1ECF7 100%);
 }
 
+/* Snowflake-dot pattern (subtle â€” sits under the canvas snow) */
 .bg-scene::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle at center, rgba(27, 42, 65, 0.055) 1.2px, transparent 1.7px);
-  background-size: 32px 32px;
-  opacity: 0.5;
+  background-image:
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.9) 1.2px, transparent 1.7px);
+  background-size: 42px 42px;
+  opacity: 0.32;
 }
 
-/* ════════════ APP SHELL ════════════
-   Visible straight away (no opacity gate) so the page paints sooner. */
+/* â•â•â•â•â•â•â•â•â•â•â•â• APP SHELL â•â•â•â•â•â•â•â•â•â•â•â• */
 .app-shell {
   display: flex;
   align-items: flex-start;
@@ -209,9 +228,7 @@ textarea {
 
 .main-col > * { min-width: 0; max-width: 100%; }
 
-/* ════════════════════════════════════════════════════════════════════
-   TOPBAR — compact, no jank
-════════════════════════════════════════════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â• TOPBAR â•â•â•â•â•â•â•â•â•â•â•â• */
 .topbar {
   position: sticky;
   top: 0;
@@ -262,7 +279,7 @@ textarea {
   position: relative;
 }
 
-/* ════════════ CRAYON CIRCLE BUTTONS ════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â• CRAYON CIRCLE BUTTONS (Christmas tinted) â•â•â•â•â•â•â•â•â•â•â•â• */
 .topbar-search-icon-btn,
 .crayon-profile-btn {
   position: relative;
@@ -288,7 +305,6 @@ textarea {
     box-shadow 0.25s var(--ease-pop);
 }
 
-/* glossy highlight (one overlay only) */
 .topbar-search-icon-btn::before,
 .crayon-profile-btn::before {
   content: "";
@@ -311,10 +327,10 @@ textarea {
 .topbar-search-icon-btn {
   background:
     radial-gradient(circle at 32% 28%,
-      #EAF4FF 0%,
-      #C4DEF8 28%,
-      #8BBEF0 62%,
-      #5A9BE0 100%);
+      #FFF9E5 0%,
+      #FFE7A8 28%,
+      #FFD966 62%,
+      #C99A2E 100%);
 }
 
 .topbar-search-icon-btn svg {
@@ -329,28 +345,28 @@ textarea {
 .topbar-search-icon-btn[aria-expanded="true"] {
   background:
     radial-gradient(circle at 32% 28%,
-      #FFF8DB 0%,
-      #FFE7A8 28%,
-      #FFD966 62%,
-      #E8B842 100%);
+      #FFEAEA 0%,
+      #FF9EA5 28%,
+      #E63946 62%,
+      #8F0F19 100%);
 }
 
 .crayon-profile-btn {
   background:
     radial-gradient(circle at 32% 28%,
-      #FFF8DB 0%,
-      #FFE7A8 28%,
-      #FFD966 62%,
-      #E8B842 100%);
+      #F2FFF9 0%,
+      #A8E6C8 28%,
+      #52B788 62%,
+      #2D6A4F 100%);
 }
 
 .crayon-profile-btn.is-guest {
   background:
     radial-gradient(circle at 32% 28%,
-      #F3ECFF 0%,
-      #DDD0FF 28%,
-      #C7B4FF 62%,
-      #A790FF 100%);
+      #FFF0F1 0%,
+      #FF9EA5 28%,
+      #E63946 62%,
+      #8F0F19 100%);
 }
 
 .crayon-profile-icon {
@@ -409,7 +425,7 @@ textarea {
   .crayon-profile-btn:hover .crayon-profile-inner { transform: scale(1.06); }
 
   .hamburger-btn:hover {
-    background: var(--yellow);
+    background: var(--xmas-gold);
     transform: translate3d(-2px, -2px, 0);
     box-shadow:
       5px 5px 0 var(--ink),
@@ -430,7 +446,7 @@ textarea {
 
 .hamburger-btn:active {
   transform: translate3d(0, 0, 0) scale(0.96);
-  background: var(--yellow);
+  background: var(--xmas-gold);
   box-shadow:
     1.5px 1.5px 0 var(--ink),
     inset 0 -3px 0 rgba(27, 42, 65, 0.06),
@@ -445,9 +461,7 @@ textarea {
   border-radius: 50%;
 }
 
-/* ════════════════════════════════════════════════════════════════════
-   PAGE CONTENT
-════════════════════════════════════════════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â• PAGE CONTENT â•â•â•â•â•â•â•â•â•â•â•â• */
 .page-content {
   width: 100%;
   max-width: 100%;
@@ -459,18 +473,43 @@ textarea {
   overflow: visible;
 }
 
+/* â•â•â•â•â•â•â•â•â•â•â•â• SECTION PANEL â€” SNOW-CAPPED â•â•â•â•â•â•â•â•â•â•â•â• */
 .section-panel {
   position: relative;
   background: var(--paper);
   border: var(--border);
   border-radius: 26px;
   padding: 24px 26px 26px;
-  box-shadow: var(--shadow-md);
+  box-shadow:
+    var(--shadow-md),
+    0 8px 24px -12px rgba(191, 227, 255, 0.6);
   animation: fadeUp 0.35s var(--ease-soft) both;
   width: 100%;
   max-width: 100%;
   overflow: visible;
   contain: layout style;
+}
+
+/* snow-cap â€” subtle white humps sitting on top of the panel border */
+html.christmas .section-panel::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 26px;
+  right: 26px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 2;
+  background-image:
+    radial-gradient(ellipse 28px 7px at 8% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%),
+    radial-gradient(ellipse 22px 6px at 22% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%),
+    radial-gradient(ellipse 30px 8px at 38% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%),
+    radial-gradient(ellipse 26px 6px at 56% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%),
+    radial-gradient(ellipse 32px 8px at 72% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%),
+    radial-gradient(ellipse 24px 6px at 90% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  filter: drop-shadow(0 1px 0 rgba(191, 227, 255, 0.7));
 }
 
 .section-panel:nth-of-type(-n + 2) { content-visibility: visible; }
@@ -514,7 +553,7 @@ textarea {
 .home-row-title { display: inline-block; min-width: 0; }
 .home-row-count { display: none; }
 
-/* ════════════ ROW CARD ════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â• ROW CARD â•â•â•â•â•â•â•â•â•â•â•â• */
 .row-card-link {
   display: block;
   text-decoration: none;
@@ -562,9 +601,11 @@ textarea {
   aspect-ratio: 1;
   border-radius: 22px;
   overflow: hidden;
-  background: var(--cream);
+  background: var(--xmas-snow-cool);
   border: var(--border);
-  box-shadow: var(--shadow-sm);
+  box-shadow:
+    var(--shadow-sm),
+    0 4px 12px -6px rgba(191, 227, 255, 0.7);
   transition: box-shadow 0.25s var(--ease-pop), transform 0.25s var(--ease-pop);
   isolation: isolate;
   contain: layout paint style;
@@ -579,6 +620,32 @@ textarea {
   border-radius: 22px;
   box-shadow: inset 0 0 0 2px rgba(27, 42, 65, 0.08);
   pointer-events: none;
+}
+
+/* subtle snowflake badge in top corner of each card (pure CSS) */
+html.christmas .row-card-thumb::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, #FFFFFF 0%, #FFFFFF 30%, transparent 32%),
+    radial-gradient(circle at 50% 20%, #FFFFFF 0%, #FFFFFF 15%, transparent 17%),
+    radial-gradient(circle at 50% 80%, #FFFFFF 0%, #FFFFFF 15%, transparent 17%),
+    radial-gradient(circle at 20% 50%, #FFFFFF 0%, #FFFFFF 15%, transparent 17%),
+    radial-gradient(circle at 80% 50%, #FFFFFF 0%, #FFFFFF 15%, transparent 17%),
+    radial-gradient(circle at 30% 30%, #FFFFFF 0%, #FFFFFF 15%, transparent 17%),
+    radial-gradient(circle at 70% 70%, #FFFFFF 0%, #FFFFFF 15%, transparent 17%),
+    radial-gradient(circle at 70% 30%, #FFFFFF 0%, #FFFFFF 15%, transparent 17%),
+    radial-gradient(circle at 30% 70%, #FFFFFF 0%, #FFFFFF 15%, transparent 17%);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 1px 1px rgba(27, 42, 65, 0.35));
 }
 
 .row-card-thumb img,
@@ -616,7 +683,7 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--yellow);
+  background: var(--xmas-gold);
   color: var(--ink);
   border: 2px solid var(--ink);
   box-shadow: 1.5px 1.5px 0 var(--ink);
@@ -663,18 +730,26 @@ textarea {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
+  .row-card-link:hover .row-card-thumb::before,
+  .row-card-link:focus-visible .row-card-thumb::before {
+    opacity: 0.9;
+  }
   .row-card-link:hover { transform: translate3d(0, -8px, 0) rotate(-1.2deg); }
-  .row-card-link:hover .row-card-thumb { box-shadow: var(--shadow-hover); }
+  .row-card-link:hover .row-card-thumb {
+    box-shadow:
+      var(--shadow-hover),
+      0 10px 20px -8px rgba(191, 227, 255, 0.85);
+  }
   .row-card-link:hover .row-card-thumb img { transform: scale(1.08); }
 }
 
 @media (hover: none), (pointer: coarse) {
   .row-card-play,
   .row-card-chip,
-  .row-card-video { display: none; }
+  .row-card-video,
+  .row-card-thumb::before { display: none; }
 }
 
-/* mobile: touch feedback instead of hover */
 @media (hover: none) {
   .row-card-link:active {
     transform: translate3d(0, -3px, 0) scale(0.97);
@@ -703,7 +778,7 @@ textarea {
   overflow-wrap: anywhere;
 }
 
-/* ════════════ GRIDS ════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â• GRIDS â•â•â•â•â•â•â•â•â•â•â•â• */
 .games-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -767,7 +842,7 @@ textarea {
   .games-grid-trending .row-card-title { font-size: 10.5px; }
 }
 
-/* ════════════ LOAD MORE ════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â• LOAD MORE â•â•â•â•â•â•â•â•â•â•â•â• */
 .infinite-loader-wrap {
   min-height: 72px;
   margin: 16px auto 8px;
@@ -786,7 +861,7 @@ textarea {
   border: 2px solid var(--ink);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.92);
-  box-shadow: 3px 3px 0 var(--yellow);
+  box-shadow: 3px 3px 0 var(--xmas-gold);
   color: var(--ink);
   font-family: var(--font-comfortaa), sans-serif;
   font-size: 11.5px;
@@ -805,13 +880,13 @@ textarea {
   height: 7px;
   border: 1.8px solid var(--ink);
   border-radius: 48% 42% 55% 45%;
-  background: var(--yellow);
+  background: var(--xmas-gold);
   box-shadow: 1px 1px 0 var(--ink);
   animation: crayonLoaderBounce 0.9s infinite var(--ease-pop);
 }
 
-.crayon-loader span:nth-child(2) { background: var(--coral); animation-delay: 0.12s; }
-.crayon-loader span:nth-child(3) { background: var(--mint); animation-delay: 0.24s; }
+.crayon-loader span:nth-child(2) { background: var(--xmas-red); animation-delay: 0.12s; }
+.crayon-loader span:nth-child(3) { background: var(--xmas-green-bright); animation-delay: 0.24s; }
 
 .load-more-btn {
   display: inline-flex;
@@ -822,7 +897,7 @@ textarea {
   padding: 10px 22px;
   border: 2px solid var(--ink);
   border-radius: 999px;
-  background: var(--yellow);
+  background: var(--xmas-gold);
   color: var(--ink);
   font-family: var(--font-comfortaa), sans-serif;
   font-size: 12px;
@@ -845,7 +920,8 @@ textarea {
 @media (hover: hover) and (pointer: fine) {
   .load-more-btn:hover {
     transform: translate(-2px, -2px);
-    background: var(--coral);
+    background: var(--xmas-red);
+    color: #FFF9EC;
     box-shadow: 5px 5px 0 var(--ink);
   }
 }
@@ -855,7 +931,7 @@ textarea {
   box-shadow: 2px 2px 0 var(--ink);
 }
 
-.infinite-loader-error { color: var(--coral); }
+.infinite-loader-error { color: var(--xmas-red); }
 
 .infinite-loader-retry {
   border: 0;
@@ -868,14 +944,14 @@ textarea {
   cursor: pointer;
 }
 
-/* ════════════ SKELETONS (opacity pulse = no repaint) ════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â• SKELETONS â•â•â•â•â•â•â•â•â•â•â•â• */
 .rows-skel { display: flex; flex-direction: column; gap: 24px; }
 
 .row-skel-heading {
   width: 180px;
   height: 28px;
   border-radius: 10px;
-  background: rgba(46, 127, 232, 0.14);
+  background: rgba(191, 227, 255, 0.55);
   animation: skelPulse 1.4s ease-in-out infinite;
   margin-bottom: 12px;
 }
@@ -890,7 +966,7 @@ textarea {
   width: 100%;
   aspect-ratio: 1;
   border-radius: 22px;
-  background: rgba(46, 127, 232, 0.12);
+  background: rgba(191, 227, 255, 0.45);
   animation: skelPulse 1.4s ease-in-out infinite;
   border: var(--border);
   border-color: rgba(27, 42, 65, 0.15);
@@ -899,7 +975,7 @@ textarea {
 .row-skel-card:nth-child(2n) { animation-delay: 0.15s; }
 .row-skel-card:nth-child(3n) { animation-delay: 0.3s; }
 
-/* ════════════ EMPTY STATE ════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â• EMPTY STATE â•â•â•â•â•â•â•â•â•â•â•â• */
 .empty {
   text-align: center;
   padding: 4rem 2rem;
@@ -919,8 +995,8 @@ textarea {
   font-family: var(--font-comfortaa), sans-serif;
   font-size: 14px;
   font-weight: 800;
-  color: #fff;
-  background: var(--blue-deep);
+  color: #FFF9EC;
+  background: var(--xmas-red-deep);
   border: var(--border);
   border-radius: 100px;
   padding: 13px 30px;
@@ -930,10 +1006,14 @@ textarea {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .empty-b:hover { transform: translate3d(-2px, -2px, 0); box-shadow: var(--shadow-lg); }
+  .empty-b:hover {
+    transform: translate3d(-2px, -2px, 0);
+    box-shadow: var(--shadow-lg);
+    background: var(--xmas-berry);
+  }
 }
 
-/* ════════════ FOOTER ════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â• FOOTER â•â•â•â•â•â•â•â•â•â•â•â• */
 .site-footer {
   position: relative;
   margin-top: 20px;
@@ -949,14 +1029,39 @@ textarea {
   max-width: 1000px;
   margin: 0 auto;
   background: var(--paper);
-  background-image: radial-gradient(circle, rgba(27, 42, 65, 0.045) 1px, transparent 1.4px);
+  background-image:
+    radial-gradient(circle, rgba(191, 227, 255, 0.35) 1px, transparent 1.4px);
   background-size: 18px 18px;
   border: var(--border);
   border-radius: 28px;
-  box-shadow: var(--shadow-lg);
+  box-shadow:
+    var(--shadow-lg),
+    0 8px 24px -12px rgba(191, 227, 255, 0.65);
   overflow: hidden;
   padding: 26px 40px 22px;
   contain: layout style;
+}
+
+/* snow-cap on the footer too */
+html.christmas .footer-body::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 30px;
+  right: 30px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 2;
+  background-image:
+    radial-gradient(ellipse 30px 7px at 12% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%),
+    radial-gradient(ellipse 26px 6px at 30% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%),
+    radial-gradient(ellipse 28px 7px at 48% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%),
+    radial-gradient(ellipse 32px 8px at 66% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%),
+    radial-gradient(ellipse 24px 6px at 84% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%),
+    radial-gradient(ellipse 30px 7px at 96% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  filter: drop-shadow(0 1px 0 rgba(191, 227, 255, 0.7));
 }
 
 .footer-row {
@@ -1021,7 +1126,7 @@ textarea {
   right: 0;
   bottom: -1px;
   height: 2px;
-  background: var(--blue);
+  background: var(--xmas-red);
   border-radius: 100px;
   transform: scaleX(0);
   transform-origin: left;
@@ -1041,13 +1146,12 @@ textarea {
 
 @media (hover: hover) and (pointer: fine) {
   .footer-logo:hover { opacity: 0.75; }
-  .footer-link:hover { color: var(--blue-deep); }
+  .footer-link:hover { color: var(--xmas-red-deep); }
   .footer-link:hover::after { transform: scaleX(1); }
   .footer-copyright:hover { color: var(--ink); }
 }
 
-/* ════════════ FEEDBACK FLOATING BUTTON ════════════
-   (lives here so it shows instantly; the popup itself loads on demand) */
+/* â•â•â•â•â•â•â•â•â•â•â•â• FEEDBACK FLOATING BUTTON â€” festive â•â•â•â•â•â•â•â•â•â•â•â• */
 .feedback-floating-button {
   position: fixed;
   right: 24px;
@@ -1060,8 +1164,8 @@ textarea {
   padding: 13px 22px;
   border: 3px solid var(--ink);
   border-radius: 99px;
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--xmas-red);
+  color: #FFF9EC;
   font-family: var(--font-comfortaa), "Comfortaa", system-ui, sans-serif;
   font-size: 15px;
   font-weight: 700;
@@ -1076,7 +1180,7 @@ textarea {
 @media (hover: hover) {
   .feedback-floating-button:hover {
     transform: translate(-1px, -2px);
-    background: var(--yellow-soft);
+    background: var(--xmas-berry);
     box-shadow: 4px 6px 0 var(--ink);
   }
 }
@@ -1104,7 +1208,7 @@ textarea {
   }
 }
 
-/* ════════════ FOCUS ════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â• FOCUS â•â•â•â•â•â•â•â•â•â•â•â• */
 .load-more-btn:focus-visible,
 .empty-b:focus-visible,
 .footer-link:focus-visible,
@@ -1120,7 +1224,7 @@ textarea {
 body.modal-open { overflow: hidden; }
 html:has(body.modal-open) { overflow: hidden; }
 
-/* ════════════ RESPONSIVE ════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â• RESPONSIVE â•â•â•â•â•â•â•â•â•â•â•â• */
 @media (max-width: 1200px) {
   .app-shell > .main-col { padding-right: 22px; }
 }
@@ -1130,6 +1234,7 @@ html:has(body.modal-open) { overflow: hidden; }
   .hamburger-btn { display: flex; }
   .topbar { margin: 0 0 14px; padding-top: 12px; }
   .section-panel { padding: 20px 16px 22px; border-radius: 22px; }
+  .section-panel::before { left: 22px; right: 22px; }
 }
 
 @media (max-width: 640px) {
@@ -1152,6 +1257,7 @@ html:has(body.modal-open) { overflow: hidden; }
 @media (max-width: 420px) {
   .app-shell > .main-col { padding: 0 12px 28px; }
   .section-panel { padding: 14px 12px 16px; border-radius: 20px; }
+  .section-panel::before { left: 18px; right: 18px; }
   .row-card-title { font-size: 11px; }
   .topbar-search-icon-btn,
   .crayon-profile-btn { width: 42px; height: 42px; }
@@ -1162,6 +1268,7 @@ html:has(body.modal-open) { overflow: hidden; }
 
 @media (max-width: 768px) {
   .footer-body { padding: 24px 22px 20px; border-radius: 24px; }
+  .footer-body::before { left: 26px; right: 26px; }
   .footer-row {
     flex-direction: column;
     justify-content: center;
@@ -1180,7 +1287,7 @@ html:has(body.modal-open) { overflow: hidden; }
   .footer-copyright { font-size: 11.5px; }
 }
 
-/* ════════════ ONBOARDING CARD ════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â• ONBOARDING CARD (Christmas tinted) â•â•â•â•â•â•â•â•â•â•â•â• */
 .shx-onb {
   position: relative;
   z-index: 5;
@@ -1188,17 +1295,40 @@ html:has(body.modal-open) { overflow: hidden; }
   margin: 0 0 4px;
   padding: 22px 22px 20px;
   background:
-    radial-gradient(circle at 92% 8%, rgba(255,217,102,0.36), transparent 42%),
-    radial-gradient(circle at 4% 100%, rgba(199,180,255,0.28), transparent 42%),
+    radial-gradient(circle at 92% 8%, rgba(255, 210, 130, 0.4), transparent 42%),
+    radial-gradient(circle at 4% 100%, rgba(191, 227, 255, 0.35), transparent 42%),
     var(--paper);
   border: 2.5px solid var(--ink);
   border-radius: 26px;
-  box-shadow: 5px 5px 0 var(--ink);
+  box-shadow:
+    5px 5px 0 var(--ink),
+    0 8px 24px -12px rgba(191, 227, 255, 0.7);
   color: var(--ink);
   font-family: var(--font-comfortaa), 'Comfortaa', system-ui, sans-serif;
   overflow: hidden;
   animation: fadeUp 0.4s var(--ease-soft) both;
   isolation: isolate;
+}
+
+/* snow-cap on the onboarding card */
+.shx-onb::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 26px;
+  right: 26px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 3;
+  background-image:
+    radial-gradient(ellipse 26px 7px at 10% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%),
+    radial-gradient(ellipse 22px 6px at 28% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%),
+    radial-gradient(ellipse 28px 7px at 46% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%),
+    radial-gradient(ellipse 30px 8px at 64% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%),
+    radial-gradient(ellipse 24px 6px at 82% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  filter: drop-shadow(0 1px 0 rgba(191, 227, 255, 0.7));
 }
 
 .shx-onb.is-out { animation: fadeUp 0.2s ease forwards; }
@@ -1207,9 +1337,9 @@ html:has(body.modal-open) { overflow: hidden; }
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle, rgba(27,42,65,0.055) 1px, transparent 1.3px);
+  background-image: radial-gradient(circle, rgba(27, 42, 65, 0.05) 1px, transparent 1.3px);
   background-size: 18px 18px;
-  opacity: 0.55;
+  opacity: 0.5;
   pointer-events: none;
   z-index: 0;
 }
@@ -1229,13 +1359,14 @@ html:has(body.modal-open) { overflow: hidden; }
   align-items: center;
   justify-content: center;
   box-shadow: 1.5px 1.5px 0 var(--ink);
-  z-index: 3;
+  z-index: 4;
   transition: transform 0.2s var(--ease-pop), background 0.2s ease, box-shadow 0.2s ease;
   padding: 0;
 }
 
 .shx-onb-close:hover {
-  background: var(--coral);
+  background: var(--xmas-red);
+  color: #FFF9EC;
   transform: translate3d(-1px, -1px, 0) rotate(90deg);
   box-shadow: 2px 2px 0 var(--ink);
 }
@@ -1259,7 +1390,7 @@ html:has(body.modal-open) { overflow: hidden; }
   align-items: center;
   gap: 7px;
   padding: 5px 12px;
-  background: var(--yellow);
+  background: var(--xmas-gold);
   border: 2px solid var(--ink);
   border-radius: 999px;
   box-shadow: 1.5px 1.5px 0 var(--ink);
@@ -1281,7 +1412,7 @@ html:has(body.modal-open) { overflow: hidden; }
 }
 
 .shx-onb-title span {
-  background: linear-gradient(180deg, transparent 60%, rgba(255,139,123,0.55) 60%);
+  background: linear-gradient(180deg, transparent 60%, rgba(230, 57, 70, 0.5) 60%);
   padding: 0 3px;
   border-radius: 4px;
 }
@@ -1335,7 +1466,7 @@ html:has(body.modal-open) { overflow: hidden; }
 .shx-onb-step:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
 .shx-onb-step.is-done {
-  background: rgba(123, 229, 181, 0.22);
+  background: rgba(82, 183, 136, 0.22);
   cursor: default;
   opacity: 0.85;
 }
@@ -1353,9 +1484,9 @@ html:has(body.modal-open) { overflow: hidden; }
   color: var(--ink);
 }
 
-.shx-onb-step:nth-child(2) .shx-onb-step-icon { background: var(--mint); }
-.shx-onb-step:nth-child(3) .shx-onb-step-icon { background: var(--coral); }
-.shx-onb-step.is-done .shx-onb-step-icon { background: var(--mint); }
+.shx-onb-step:nth-child(2) .shx-onb-step-icon { background: var(--xmas-green-bright); }
+.shx-onb-step:nth-child(3) .shx-onb-step-icon { background: var(--xmas-red); }
+.shx-onb-step.is-done .shx-onb-step-icon { background: var(--xmas-green-bright); }
 
 .shx-onb-step-body {
   min-width: 0;
@@ -1416,16 +1547,17 @@ html:has(body.modal-open) { overflow: hidden; }
   .shx-onb-head { padding-right: 40px; }
   .shx-onb-steps { grid-template-columns: 1fr; gap: 8px; }
   .shx-onb-step { padding: 11px 12px; }
+  .shx-onb::after { left: 22px; right: 22px; }
 }
 
-/* ════════════ REWARD EVENT SKELETON ════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â• REWARD EVENT SKELETON â•â•â•â•â•â•â•â•â•â•â•â• */
 .shrx-ev-skeleton {
   width: 100%;
   min-height: 200px;
   margin: 0 0 20px;
   border-radius: 28px;
   background: var(--paper);
-  background-image: radial-gradient(circle, rgba(27, 42, 65, 0.045) 1px, transparent 1.4px);
+  background-image: radial-gradient(circle, rgba(191, 227, 255, 0.4) 1px, transparent 1.4px);
   background-size: 18px 18px;
   animation: skelPulse 1.4s ease-in-out infinite;
   border: 2.5px solid rgba(27, 42, 65, 0.15);
@@ -1434,12 +1566,16 @@ html:has(body.modal-open) { overflow: hidden; }
 @media (max-width: 760px) { .shrx-ev-skeleton { min-height: 260px; } }
 @media (max-width: 480px) { .shrx-ev-skeleton { min-height: 240px; border-radius: 22px; } }
 
-/* ════════════════════════════════════════════════════════════════════
-   LITE MODE — added to <html> by Home.js on weak phones
-   (<=2GB RAM, <=4 CPU cores, or Data Saver on). Test with ?lite=1
-   Keeps the look, drops the extras: no entrance animations, no bg dots,
-   no smooth-scroll, no hover tilt, simpler transitions.
-════════════════════════════════════════════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   LITE MODE â€” added to <html> on weak phones
+   Keeps Christmas look, drops heavy effects:
+     Â· snow particles reduced (JS handles this)
+     Â· ornament sway off
+     Â· garland sway off
+     Â· bauble glint off
+     Â· snow-cap gradients simplified (no drop-shadow filter)
+     Â· backdrop-filter (if any) removed
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 html.lite { scroll-behavior: auto; }
 
 html.lite .bg-scene::before { display: none; }
@@ -1460,10 +1596,18 @@ html.lite .row-card-img {
 
 html.lite .row-card-link:hover { transform: none; }
 html.lite .row-card-link:hover .row-card-thumb img { transform: none; }
+html.lite .row-card-link:hover .row-card-thumb::before { opacity: 0; }
 
 html.lite .footer-body,
 html.lite .shx-onb::before {
   background-image: none;
+}
+
+/* snow-cap without filter on lite (drop-shadow is expensive) */
+html.lite .section-panel::before,
+html.lite .footer-body::before,
+html.lite .shx-onb::after {
+  filter: none;
 }
 
 html.lite .topbar-search-icon-btn,
@@ -1475,7 +1619,7 @@ html.lite .footer-link::after {
   transition-duration: 0.1s;
 }
 
-/* ════════════ REDUCED MOTION ════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â• REDUCED MOTION â•â•â•â•â•â•â•â•â•â•â•â• */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
@@ -1497,6 +1641,9 @@ html.lite .footer-link::after {
 
   .crayon-loader span { animation: none; }
 
+  /* ChristmasFX canvas JS mein hi band ho jaata hai (reduced-motion) */
+  .xfx-canvas { display: none; }
+
   .topbar-search-icon-btn,
   .topbar-search-icon-btn svg,
   .crayon-profile-btn,
@@ -1512,5 +1659,55 @@ html.lite .footer-link::after {
 @media (hover: none) {
   .row-card-play,
   .row-card-chip,
-  .row-card-video { display: none; }
+  .row-card-video,
+  .row-card-thumb::before { display: none; }
 }
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   CHRISTMAS SCENE  (html.christmas â€” 1 Dec se 6 Jan, ChristmasFX.js lagata hai)
+   Barf, jamti barf, lights ki ladi, ornaments â†’ sab ek canvas pe (.xfx-canvas)
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+/* physics canvas: content ke upar, buttons/topbar/modal ke neeche, click-through */
+.xfx-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 150;
+  pointer-events: none;
+  contain: strict;
+}
+body.modal-open .xfx-canvas { display: none; }
+
+/* â•â•â•â•â•â•â•â•â•â•â•â• CHRISTMAS BACKGROUND (ChristmasBG.js) â•â•â•â•â•â•â•â•â•â•â•â•
+   Poore page ke peeche barfili raat ka jungle â€” fixed canvas, content ke neeche */
+.xbg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background: #0B1630; /* canvas banne tak raat ka rang */
+}
+.xbg-canvas.is-ready { opacity: 1; }
+body.modal-open .xbg-canvas { visibility: hidden; }
+/* v6: raat wala scene band â€” page ka apna cream background (.bg-scene) wapas, upar sirf barf */
+
+/* barf ka dher â€” panel ke andar chhota canvas (ChristmasFX), scroll pe panel ke saath chipka */
+.xfx-pile {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+  display: block;
+}
+html.christmas .section-panel.has-pile::before { display: none; }
+/* content-visibility:auto upar nikla dher kaat deta â†’ pile wale panels pe band */
+html.christmas .section-panel.has-pile { content-visibility: visible; }
+body.modal-open .xfx-pile { visibility: hidden; }

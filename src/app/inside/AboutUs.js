@@ -1530,7 +1530,7 @@ export default function About() {
 
           <nav className="navbar">
             <div className="logo" onClick={goHome}>
-              <img src="/sharx-logo.webp" alt="SHARX Logo" width="140" height="46" />
+              <img src="/sharx-logo-christmas.webp" alt="SHARX Logo" width="140" height="46" />
             </div>
             <button className="nav-btn" onClick={handleBack}>
               <ArrowLeft size={14} strokeWidth={2.6} /> Back

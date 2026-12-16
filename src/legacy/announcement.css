@@ -1,9 +1,9 @@
-/* ════════════════════════════════════════════════════════
-   SHARX ANNOUNCEMENT BANNER — light & smooth
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   SHARX ANNOUNCEMENT BANNER â€” light & smooth
    Only opacity/transform are animated (runs on GPU, no repaint).
-   Removed: per-letter spans, blur() filters, mix-blend-mode,
-   rotating giant conic layer, SVG noise grain, text-shadow animation.
-════════════════════════════════════════════════════════ */
+   + CHRISTMAS edition (.is-xmas, 1 Dec - 6 Jan): Santa ki sleigh,
+     photo-real scene + live barf, dhuaan, lights (announcement.js).
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 .shx-ann-banner {
   position: relative;
@@ -15,7 +15,6 @@
   border: 2.5px solid #1B2A41;
   border-radius: 0;
   color: #F5F3EE;
-  /* vignette + glow + colour washes merged into ONE background (no extra layers) */
   background:
     radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.35) 100%),
     radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.035), transparent 55%),
@@ -29,7 +28,7 @@
   contain: layout style;
 }
 
-/* Golden light sweep — plain gradient moved with transform (no blur, no blend) */
+/* Golden light sweep â€” plain gradient moved with transform (no blur, no blend) */
 .shx-ann-banner-sweep {
   position: absolute;
   top: 0;
@@ -87,7 +86,7 @@
   text-shadow: 0 0 18px rgba(197, 165, 106, 0.25);
 }
 
-/* Word reveal — opacity + transform only */
+/* Word reveal â€” opacity + transform only */
 .shx-word {
   display: inline-block;
   white-space: nowrap;
@@ -131,6 +130,142 @@
   }
 }
 
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   ðŸŽ„ CHRISTMAS BANNER (.is-xmas) â€” sab code se (v9), koi image nahi
+   Banner ka naap fixed ratio pe: desktop 1792Ã—592,
+   phone (â‰¤640px) 928Ã—1152 â€” scene har naap pe khud banta hai.
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.shx-ann-banner.is-xmas {
+  background: linear-gradient(180deg, #071022 0%, #13264A 60%, #3A4F72 100%);
+  aspect-ratio: 1792 / 592;
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  cursor: default;
+  touch-action: manipulation;
+}
+
+.shx-ann-xmas-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.shx-ann-xmas-photo.is-ready {
+  opacity: 1;
+}
+
+.shx-ann-xmas-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+}
+
+.is-xmas .shx-ann-content {
+  text-align: center;
+  pointer-events: none;
+}
+
+.shx-ann-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 auto 14px;
+  font-family: "Helvetica Neue", "Inter", "Segoe UI", "Roboto", -apple-system,
+    BlinkMacSystemFont, Arial, sans-serif;
+  font-size: clamp(10px, 1vw, 12px);
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #E9CF95;
+  text-shadow: 0 1px 8px rgba(3, 7, 18, 0.85);
+  animation: shxWordIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.shx-ann-eyebrow-line {
+  display: block;
+  width: clamp(24px, 6vw, 64px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(233, 207, 149, 0.9), transparent);
+}
+
+.shx-xmas-title {
+  margin: 0;
+  font-family: "Playfair Display", "Cormorant Garamond", "Didot", "Bodoni 72",
+    Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(46px, 6.6vw, 92px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: #F8E2A8;
+  /* static glow â€” animate nahi hota */
+  text-shadow:
+    0 1px 0 #B98A35,
+    0 2px 0 #8E6624,
+    0 0 26px rgba(255, 206, 120, 0.45),
+    0 6px 24px rgba(3, 7, 18, 0.85);
+}
+
+.shx-xmas-word { animation-duration: 0.9s; }
+
+.shx-xmas-sub {
+  margin: 16px auto 0;
+  max-width: 560px;
+  font-family: "Helvetica Neue", "Inter", "Segoe UI", "Roboto", -apple-system,
+    BlinkMacSystemFont, Arial, sans-serif;
+  font-size: clamp(15px, 1.5vw, 19px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(246, 248, 252, 0.94);
+  text-shadow: 0 2px 12px rgba(3, 7, 18, 0.9);
+}
+
+.is-xmas .shx-ann-signature {
+  color: rgba(248, 226, 168, 0.95);
+  text-shadow: 0 1px 8px rgba(3, 7, 18, 0.9);
+  bottom: clamp(44px, 5vw, 54px);
+}
+
+.shx-xmas-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  z-index: 4;
+  text-align: center;
+  font-family: "Helvetica Neue", "Inter", "Segoe UI", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(27, 42, 65, 0.6);
+  pointer-events: none;
+  animation: shxWordIn 0.8s ease 2.4s both;
+}
+
+/* Phone: lambi photo */
+@media (max-width: 640px) {
+  .shx-ann-banner.is-xmas {
+    aspect-ratio: 928 / 1152;
+  }
+}
+
 /* Responsive */
 @media (max-width: 600px) {
   .shx-ann-banner {
@@ -155,6 +290,19 @@
     font-size: 10px;
     letter-spacing: 0.15em;
   }
+
+  .shx-ann-banner.is-xmas {
+    padding: 0;
+  }
+
+  .shx-ann-eyebrow {
+    letter-spacing: 0.22em;
+    margin-bottom: 10px;
+  }
+
+  .is-xmas .shx-ann-signature {
+    bottom: 40px;
+  }
 }
 
 /* Weak / low-memory phones (class "lite" is added on <html> by Home.js) */
@@ -162,8 +310,20 @@ html.lite .shx-ann-banner-sweep {
   display: none;
 }
 
-html.lite .shx-word {
+html.lite .shx-word,
+html.lite .shx-ann-eyebrow,
+html.lite .shx-xmas-hint {
   animation: none;
+}
+
+/* Game khula ho to scene ka paint bhi skip */
+body.modal-open .shx-ann-xmas-canvas {
+  visibility: hidden;
+}
+
+/* Lite / reduce-motion: photo ka fade bhi nahi */
+html.lite .shx-ann-xmas-photo {
+  transition: none;
 }
 
 /* Reduced motion */
@@ -172,7 +332,9 @@ html.lite .shx-word {
     display: none;
   }
 
-  .shx-word {
+  .shx-word,
+  .shx-ann-eyebrow,
+  .shx-xmas-hint {
     animation: none;
   }
 }

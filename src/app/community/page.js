@@ -42,7 +42,7 @@ import "./community.css";
 
 const THEME_KEY = "sharx-theme";
 // Put your own logo path here (file inside /public)
-const LOGO_SRC = "/sharx-logo.webp";
+const LOGO_SRC = "/sharx-logo-christmas.webp";
 
 export default function CommunityPage() {
   const router = useRouter();

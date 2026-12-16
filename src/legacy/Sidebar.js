@@ -15,6 +15,7 @@ import React, {
 } from "react";
 import Image from "next/image";
 import "./Sidebar.css";
+import { useIsHoliday } from "./ChristmasFX";
 
 /* ═══════════════════════════════════════════
    SVG DEFS — wax filter + 3D gloss gradient
@@ -934,6 +935,7 @@ function Sidebar({
 }) {
   const [isMobile, setIsMobile] = useState(false);
   const [ready, setReady] = useState(false);
+  const xmas = useIsHoliday();
 
   const navRef = useRef(null);
   const touchStartX = useRef(null);
@@ -1073,7 +1075,7 @@ function Sidebar({
         <div className="sx-brand">
           <div className="sx-logo">
             <Image
-              src="/sharx-logo.webp"
+              src={xmas ? "/sharx-logo-christmas.webp" : "/sharx-logo.webp"}
               alt="Sharx"
               width={72}
               height={72}

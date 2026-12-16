@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import FeedbackModal from "./FeedbackModal";
+import FeedbackModal, { SnowCap, isXmasSeason, useXmas } from "./FeedbackModal";
 import "./Feedback.css";
 
 /*
@@ -36,8 +36,10 @@ const writeFlag = (store, key) => {
 };
 
 function SuccessToast() {
+  const xmas = isXmasSeason();
   return createPortal(
-    <div className="feedback-toast" role="status" aria-live="polite">
+    <div className={`feedback-toast ${xmas ? "is-xmas" : ""}`} role="status" aria-live="polite">
+      {xmas && <SnowCap className="is-small" />}
       <div className="feedback-toast-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" focusable="false">
           <path d="M5 12.5l4.5 4.5L19 7.5" />
@@ -66,6 +68,7 @@ export default function FeedbackLauncher({
 }) {
   const [open, setOpen] = useState(false);
   const [toast, setToast] = useState(false);
+  const xmas = useXmas();
 
   const submittedRef = useRef(false);
   const toastTimer = useRef(null);
@@ -116,10 +119,22 @@ export default function FeedbackLauncher({
       {!open && (
         <button
           type="button"
-          className="feedback-floating-button"
+          className={`feedback-floating-button ${xmas ? "is-xmas" : ""}`}
           onClick={() => setOpen(true)}
         >
-          <span aria-hidden="true">★</span>
+          {xmas && <SnowCap className="is-small" />}
+          {xmas ? (
+            <span className="fb-btn-flake" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <g fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                  <path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5" />
+                  <path d="M9.6 4.2L12 6.4l2.4-2.2M9.6 19.8L12 17.6l2.4 2.2" />
+                </g>
+              </svg>
+            </span>
+          ) : (
+            <span aria-hidden="true">★</span>
+          )}
           Feedback
         </button>
       )}

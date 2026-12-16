@@ -48,6 +48,41 @@ const CONFETTI = [
   { x: "34px", y: "-68px", c: "#e4dcff" },
 ];
 
+/* Snow confetti for the Christmas success screen */
+const XMAS_CONFETTI = [
+  { x: "-62px", y: "-44px", c: "#ffffff" },
+  { x: "58px", y: "-52px", c: "#e8584a" },
+  { x: "-70px", y: "18px", c: "#ffd966" },
+  { x: "72px", y: "14px", c: "#ffffff" },
+  { x: "-30px", y: "-70px", c: "#5fbf8a" },
+  { x: "34px", y: "-68px", c: "#ffffff" },
+];
+
+/* ───────── Christmas season: 1 Dec to 6 Jan (?xmas=1 forces on, ?xmas=0 off) ───────── */
+export function isXmasSeason() {
+  if (typeof window === "undefined") return false;
+  try {
+    const forced = new URLSearchParams(window.location.search).get("xmas");
+    if (forced === "1") return true;
+    if (forced === "0") return false;
+  } catch {
+    /* ignore */
+  }
+  const now = new Date();
+  const m = now.getMonth();
+  const d = now.getDate();
+  return m === 11 || (m === 0 && d <= 6);
+}
+
+/* Season is read after mount so server and browser render the same first frame */
+export function useXmas() {
+  const [xmas, setXmas] = useState(false);
+  useEffect(() => {
+    setXmas(isXmasSeason());
+  }, []);
+  return xmas;
+}
+
 const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
@@ -66,6 +101,169 @@ function SparkIcon() {
       <path d="M12 1.5c.5 4.6 2.4 7.6 6 9 .6.3.6 1.2 0 1.5-3.6 1.4-5.5 4.4-6 9-.5-4.6-2.4-7.6-6-9-.6-.3-.6-1.2 0-1.5 3.6-1.4 5.5-4.4 6-9z" />
     </svg>
   );
+}
+
+function SnowflakeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+        <path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5" />
+        <path d="M9.6 4.2L12 6.4l2.4-2.2M9.6 19.8L12 17.6l2.4 2.2M4.6 10.3l3.1.9-.7 3.2M19.4 13.7l-3.1-.9.7-3.2M4.6 13.7l3.1-.9-.7-3.2M19.4 10.3l-3.1.9.7 3.2" />
+      </g>
+    </svg>
+  );
+}
+
+/* Crayon snow resting on top of the card, with soft drips */
+export function SnowCap({ className = "" }) {
+  return (
+    <svg
+      className={`fb-snowcap ${className}`}
+      viewBox="0 0 600 40"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        className="fb-snowcap-fill"
+        d="M4 30 C2 18 12 10 26 11 C40 2 62 4 74 10 C90 2 116 3 128 11 C146 3 170 4 184 10 C200 1 228 3 242 10 C260 2 284 3 298 11 C314 2 342 3 356 10 C372 2 398 4 412 11 C428 3 454 3 468 10 C484 2 510 4 522 11 C540 4 564 4 576 12 C590 12 598 20 596 30 C590 33 584 31 578 31 C572 31 570 37 564 37 C558 37 556 31 548 31 L470 31 C464 31 462 39 455 39 C448 39 447 31 440 31 L330 31 C324 31 322 36 316 36 C310 36 309 31 302 31 L190 31 C184 31 182 38 175 38 C168 38 167 31 160 31 L70 31 C64 31 62 35 57 35 C52 35 51 31 45 31 L18 31 C12 31 8 33 4 30 Z"
+        vectorEffect="non-scaling-stroke"
+      />
+      <path
+        className="fb-snowcap-shade"
+        d="M10 27 C60 24 120 29 180 26 C250 23 320 29 400 26 C470 23 540 28 590 26 L590 30 L10 30 Z"
+      />
+    </svg>
+  );
+}
+
+/* A hanging string of crayon fairy lights */
+const BULBS = ["#e8584a", "#ffd966", "#5fbf8a", "#7aa7ff", "#e8584a", "#ffd966", "#5fbf8a", "#7aa7ff", "#e8584a"];
+
+function FairyLights() {
+  return (
+    <div className="fb-lights" aria-hidden="true">
+      <svg className="fb-lights-wire" viewBox="0 0 100 10" preserveAspectRatio="none" focusable="false">
+        <path
+          d="M0 2 Q 5.5 9 11 3.2 T 22 3.2 T 33 3.2 T 44 3.2 T 55 3.2 T 66 3.2 T 77 3.2 T 88 3.2 T 100 2"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+      {BULBS.map((c, i) => (
+        <i
+          key={i}
+          className="fb-bulb"
+          style={{ "--c": c, "--x": `${5.5 + i * 11}%`, "--d": `${(i * 0.37) % 1.6}s` }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/* Gentle snowfall behind the card. Opacity/transform only, 30fps on phones,
+   stops when the tab is hidden, never runs with reduced motion or lite mode. */
+function SnowField() {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return undefined;
+    if (prefersReducedMotion()) return undefined;
+    if (document.documentElement.classList.contains("lite")) return undefined;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return undefined;
+
+    const mobile = window.matchMedia?.("(max-width: 640px)").matches;
+    const DPR = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
+    const frameGap = mobile ? 1000 / 30 : 1000 / 60;
+
+    /* soft round flake, drawn once */
+    const sprite = document.createElement("canvas");
+    sprite.width = sprite.height = 32;
+    const sg = sprite.getContext("2d");
+    const grad = sg.createRadialGradient(16, 16, 0, 16, 16, 16);
+    grad.addColorStop(0, "rgba(255,255,255,1)");
+    grad.addColorStop(0.45, "rgba(255,255,255,0.85)");
+    grad.addColorStop(1, "rgba(255,255,255,0)");
+    sg.fillStyle = grad;
+    sg.fillRect(0, 0, 32, 32);
+
+    let W = 0;
+    let H = 0;
+    let flakes = [];
+    const spawn = (anyY) => {
+      const z = Math.random();
+      return {
+        x: Math.random() * W,
+        y: anyY ? Math.random() * H : -10,
+        r: 1 + z * z * 3.6,
+        vy: 18 + z * 46,
+        sway: 6 + Math.random() * 16,
+        ph: Math.random() * Math.PI * 2,
+        sp: 0.4 + Math.random() * 1.1,
+        a: 0.35 + z * 0.6,
+      };
+    };
+
+    const resize = () => {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.round(W * DPR);
+      canvas.height = Math.round(H * DPR);
+      const target = Math.round(Math.min(mobile ? 70 : 150, (W * H) / 9000));
+      while (flakes.length < target) flakes.push(spawn(true));
+      flakes.length = target;
+    };
+    resize();
+
+    let raf = 0;
+    let last = performance.now();
+    let acc = 0;
+    let t = 0;
+
+    const draw = (now) => {
+      raf = requestAnimationFrame(draw);
+      const dtRaw = now - last;
+      last = now;
+      acc += dtRaw;
+      if (acc < frameGap) return;
+      const dt = Math.min(acc, 50) / 1000;
+      acc = 0;
+      t += dt;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      for (const f of flakes) {
+        f.y += f.vy * dt;
+        const x = f.x + Math.sin(t * f.sp + f.ph) * f.sway;
+        if (f.y > H + 10) Object.assign(f, spawn(false));
+        ctx.globalAlpha = f.a;
+        const s = f.r * 2.4;
+        ctx.drawImage(sprite, x - s / 2, f.y - s / 2, s, s);
+      }
+      ctx.globalAlpha = 1;
+    };
+
+    const onVis = () => {
+      cancelAnimationFrame(raf);
+      if (!document.hidden) {
+        last = performance.now();
+        raf = requestAnimationFrame(draw);
+      }
+    };
+
+    raf = requestAnimationFrame(draw);
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", onVis);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, []);
+
+  return <canvas ref={ref} className="fb-snowfield" aria-hidden="true" />;
 }
 
 function StarRating({
@@ -177,6 +375,8 @@ function FeedbackDialog({ onClose, onSubmitted }) {
   const [closing, setClosing] = useState(false);
   const [nudge, setNudge] = useState(false);
   const [canScroll, setCanScroll] = useState({ top: false, bottom: false });
+  /* The dialog only mounts in the browser, so the season can be read right away */
+  const [xmas] = useState(isXmasSeason);
 
   const dialogRef = useRef(null);
   const scrollRef = useRef(null);
@@ -407,9 +607,10 @@ function FeedbackDialog({ onClose, onSubmitted }) {
 
   return (
     <div
-      className={`feedback-overlay ${closing ? "is-closing" : ""}`}
+      className={`feedback-overlay ${closing ? "is-closing" : ""} ${xmas ? "is-xmas" : ""}`}
       onMouseDown={handleBackdrop}
     >
+      {xmas && <SnowField />}
       <section
         ref={dialogRef}
         className={`feedback-modal ${nudge ? "is-nudge" : ""}`}
@@ -419,6 +620,9 @@ function FeedbackDialog({ onClose, onSubmitted }) {
         tabIndex={-1}
         onKeyDown={trapFocus}
       >
+        {xmas && <SnowCap />}
+        {xmas && <FairyLights />}
+
         <button
           className="feedback-close"
           type="button"
@@ -437,7 +641,7 @@ function FeedbackDialog({ onClose, onSubmitted }) {
           {success ? (
             <div className="feedback-success" role="status">
               <div className="feedback-success-visual">
-                {CONFETTI.map((piece, index) => (
+                {(xmas ? XMAS_CONFETTI : CONFETTI).map((piece, index) => (
                   <i
                     key={index}
                     className="feedback-confetti"
@@ -461,6 +665,7 @@ function FeedbackDialog({ onClose, onSubmitted }) {
                 Your feedback was received successfully. It helps us make
                 SHARX better, one day at a time.
               </p>
+              {xmas && <p className="feedback-xmas-wish">Merry Christmas from SHARX!</p>}
               <button type="button" onClick={requestClose}>
                 Done
               </button>
@@ -469,9 +674,11 @@ function FeedbackDialog({ onClose, onSubmitted }) {
             <form onSubmit={handleSubmit} noValidate>
               <p className="feedback-notice fb-reveal" style={reveal(0)}>
                 <span className="feedback-notice-icon">
-                  <SparkIcon />
+                  {xmas ? <SnowflakeIcon /> : <SparkIcon />}
                 </span>
-                You can now share your feedback with us.
+                {xmas
+                  ? "Merry Christmas! You can now share your feedback with us."
+                  : "You can now share your feedback with us."}
               </p>
 
               <span className="feedback-eyebrow fb-reveal" style={reveal(1)}>
@@ -616,7 +823,8 @@ export function FeedbackToast() {
   if (typeof document === "undefined") return null;
 
   return createPortal(
-    <div className="feedback-toast" role="status" aria-live="polite">
+    <div className={`feedback-toast ${isXmasSeason() ? "is-xmas" : ""}`} role="status" aria-live="polite">
+      {isXmasSeason() && <SnowCap className="is-small" />}
       <div className="feedback-toast-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" focusable="false">
           <path d="M5 12.5l4.5 4.5L19 7.5" />

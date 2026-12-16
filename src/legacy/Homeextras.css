@@ -1,21 +1,28 @@
-/* ══════════════════════════════════════════════════════════════
-   SHARX HOME — Extras
-   Event card · Search drop · Back-to-top · Badge buttons
-   Smooth · fast · no jank · chips-bar REMOVED
-══════════════════════════════════════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   SHARX HOME â€” Extras Â· CHRISTMAS EDITION
+   Event card Â· Search drop Â· Back-to-top Â· Badge buttons Â· HRow
+   Frosted glass Â· Festive glow Â· Smooth Â· fast Â· no jank
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 :root {
   --sx-black: #111111;
   --sx-black-shadow: rgba(17, 17, 17, 0.9);
+
+  /* Christmas extras */
+  --xmas-frost-bg: rgba(255, 255, 255, 0.86);
+  --xmas-frost-border: rgba(191, 227, 255, 0.75);
+  --xmas-frost-glow: rgba(191, 227, 255, 0.6);
+  --xmas-warm-glow: rgba(255, 200, 100, 0.5);
+  --xmas-red-glow: rgba(230, 57, 70, 0.4);
 }
 [data-theme="dark"] {
   --sx-black: #F2EFE8;
   --sx-black-shadow: rgba(242, 239, 232, 0.85);
 }
 
-/* ───────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
    CRAYON ICON WRAPPER
-─────────────────────────────────────────── */
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .crayon-ico {
   display: inline-flex;
   align-items: center;
@@ -29,10 +36,9 @@
   overflow: visible;
 }
 
-/* ══════════════════════════════════════════════════════════════
-   MOBILE CHIPS BAR — COMPLETELY REMOVED
-   (it was causing the "floating over games" bug)
-══════════════════════════════════════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   MOBILE CHIPS BAR â€” COMPLETELY REMOVED
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 .chips-bar {
   display: none !important;
   visibility: hidden !important;
@@ -46,9 +52,9 @@
   display: none !important;
 }
 
-/* ───────────────────────────────────────────
-   SEARCH DROPDOWN
-─────────────────────────────────────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   SEARCH DROPDOWN â€” frosted glass
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .topbar-search-drop {
   position: absolute;
   top: calc(100% + 10px);
@@ -60,19 +66,41 @@
   gap: 10px;
   height: 52px;
   padding: 0 8px 0 14px;
-  background: var(--paper);
+  background: var(--xmas-frost-bg);
   border: 2.5px solid var(--ink);
   border-radius: 999px;
-  box-shadow: 3px 4px 0 var(--ink);
+  box-shadow:
+    3px 4px 0 var(--ink),
+    0 8px 24px -8px var(--xmas-frost-glow),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7);
   animation: searchDrop 0.2s var(--ease-pop);
   transform-origin: top right;
   will-change: transform, opacity;
 }
 
+/* frosty gradient sheen (single overlay) */
+.topbar-search-drop::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(191, 227, 255, 0.25) 35%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
 .topbar-search-drop .ink-search-sm {
+  position: relative;
+  z-index: 1;
   width: 22px;
   height: 22px;
   flex-shrink: 0;
+  color: var(--ink);
 }
 
 .ink-ico {
@@ -84,6 +112,8 @@
 }
 
 .topbar-search-input {
+  position: relative;
+  z-index: 1;
   flex: 1;
   border: none;
   outline: none;
@@ -101,6 +131,8 @@
 .topbar-search-input::-webkit-search-cancel-button { display: none; }
 
 .topbar-search-clear {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -116,7 +148,7 @@
   transition: background 0.2s ease, transform 0.2s var(--ease-pop);
 }
 .topbar-search-clear .ink-ico { width: 18px; height: 18px; }
-.topbar-search-clear:hover { background: var(--coral); }
+.topbar-search-clear:hover { background: var(--xmas-red); color: #FFF9EC; }
 .topbar-search-clear:active { transform: scale(0.92); }
 .topbar-search-clear:focus-visible {
   outline: 3px solid var(--blue);
@@ -132,9 +164,9 @@
   }
 }
 
-/* ───────────────────────────────────────────
-   EVENT CARD — smooth open, no jank
-─────────────────────────────────────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   EVENT CARD â€” Christmas banner, smooth open
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .hero-wrap {
   position: relative;
   width: 100%;
@@ -148,12 +180,19 @@
   position: relative;
   width: 100%;
   background:
-    radial-gradient(circle at 96% 8%, rgba(255, 217, 102, 0.42), transparent 42%),
-    radial-gradient(circle at 4% 96%, rgba(199, 180, 255, 0.30), transparent 45%),
-    linear-gradient(120deg, #FFFDF7 0%, #FFF6E4 100%);
+    /* warm fireplace top-right */
+    radial-gradient(circle at 96% 8%, rgba(255, 200, 100, 0.5), transparent 42%),
+    /* frost cold bottom-left */
+    radial-gradient(circle at 4% 96%, rgba(191, 227, 255, 0.42), transparent 45%),
+    /* berry accent */
+    radial-gradient(circle at 82% 92%, rgba(230, 57, 70, 0.18), transparent 40%),
+    /* base snowy gradient */
+    linear-gradient(120deg, #FFFDF7 0%, #F4FAFF 100%);
   border: 2.5px solid var(--ink);
   border-radius: 22px;
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow:
+    4px 4px 0 var(--ink),
+    0 10px 26px -14px var(--xmas-warm-glow);
   color: var(--ink);
   font-family: var(--font-comfortaa), "Comfortaa", sans-serif;
   overflow: hidden;
@@ -163,18 +202,42 @@
   will-change: box-shadow;
 }
 .event-card.is-open {
-  box-shadow: 6px 6px 0 var(--ink);
+  box-shadow:
+    6px 6px 0 var(--ink),
+    0 14px 30px -14px var(--xmas-warm-glow);
 }
 
 .event-card::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle, rgba(27, 42, 65, 0.05) 1px, transparent 1.4px);
+  background-image:
+    radial-gradient(circle, rgba(191, 227, 255, 0.45) 1px, transparent 1.4px);
   background-size: 16px 16px;
   opacity: 0.5;
   pointer-events: none;
   z-index: 0;
+}
+
+/* snow-cap on event card (top) */
+.event-card::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 22px;
+  right: 22px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 2;
+  background-image:
+    radial-gradient(ellipse 26px 7px at 10% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%),
+    radial-gradient(ellipse 22px 6px at 28% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%),
+    radial-gradient(ellipse 28px 7px at 46% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%),
+    radial-gradient(ellipse 30px 8px at 64% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%),
+    radial-gradient(ellipse 24px 6px at 82% 100%, #FFFFFF 0%, #FFFFFF 62%, transparent 78%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  filter: drop-shadow(0 1px 0 rgba(191, 227, 255, 0.7));
 }
 
 .event-card .event-strip {
@@ -198,6 +261,7 @@
   height: 40px;
   flex-shrink: 0;
   transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.4, 1);
+  filter: drop-shadow(0 2px 0 rgba(27, 42, 65, 0.12));
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -245,7 +309,9 @@
   color: #FFF9EC;
   border: 2px solid var(--ink);
   border-radius: 999px;
-  box-shadow: 2.5px 2.5px 0 var(--yellow);
+  box-shadow:
+    2.5px 2.5px 0 var(--xmas-gold),
+    0 0 0 2px rgba(255, 200, 100, 0.15);
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -256,7 +322,7 @@
   width: 24px;
   height: 24px;
   flex-shrink: 0;
-  background: var(--yellow);
+  background: var(--xmas-gold);
   color: var(--ink);
   border: 2px solid var(--ink);
   border-radius: 50%;
@@ -268,7 +334,7 @@
   letter-spacing: 0.04em;
   line-height: 1;
 }
-.event-strip-pill.is-live .event-strip-pill-ico { background: var(--coral); }
+.event-strip-pill.is-live .event-strip-pill-ico { background: var(--xmas-red); color: #FFF9EC; }
 
 .event-cd {
   position: relative;
@@ -314,10 +380,12 @@
   gap: 6px;
   padding: 8px 12px 8px 16px;
   background: var(--ink);
-  color: var(--yellow);
+  color: var(--xmas-gold);
   border: 2px solid var(--ink);
   border-radius: 999px;
-  box-shadow: 2.5px 2.5px 0 var(--yellow);
+  box-shadow:
+    2.5px 2.5px 0 var(--xmas-gold),
+    0 0 0 3px rgba(255, 200, 100, 0.16);
   font-family: inherit;
   font-size: 12px;
   font-weight: 900;
@@ -327,11 +395,13 @@
 }
 .event-strip-btn:hover {
   transform: translate3d(-2px, -2px, 0);
-  box-shadow: 4px 4px 0 var(--yellow);
+  box-shadow:
+    4px 4px 0 var(--xmas-gold),
+    0 0 0 4px rgba(255, 200, 100, 0.22);
 }
 .event-strip-btn:active {
   transform: translate3d(0, 0, 0);
-  box-shadow: 1.5px 1.5px 0 var(--yellow);
+  box-shadow: 1.5px 1.5px 0 var(--xmas-gold);
 }
 .event-strip-btn:focus-visible {
   outline: 3px solid var(--blue);
@@ -347,7 +417,7 @@
 .event-strip-chev svg { width: 100%; height: 100%; display: block; }
 .event-card.is-open .event-strip-chev { transform: rotate(180deg); }
 
-/* BODY — pure CSS grid-rows; GPU-friendly; no JS measuring */
+/* BODY â€” pure CSS grid-rows; GPU-friendly; no JS measuring */
 .event-body {
   position: relative;
   z-index: 1;
@@ -388,11 +458,12 @@
   .event-strip-btn { order: 4; margin-left: auto; }
   .event-strip-title { font-size: 13px; }
   .event-strip-sub { font-size: 10.5px; }
+  .event-card::after { left: 18px; right: 18px; }
 }
 
-/* ───────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
    HORIZONTAL ROW
-─────────────────────────────────────────── */
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .hrow {
   position: relative;
   padding-top: 4px;
@@ -442,9 +513,9 @@
   }
 }
 
-/* ───────────────────────────────────────────
-   MORE GAMES BUTTON
-─────────────────────────────────────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   MORE GAMES BUTTON â€” Christmas gift style
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .infinite-loader-wrap .load-more-btn {
   position: relative;
   display: inline-flex;
@@ -452,10 +523,13 @@
   justify-content: center;
   gap: 12px;
   padding: 8px 10px 8px 26px;
-  background: linear-gradient(160deg, #fff2b8 0%, var(--yellow) 100%);
+  background:
+    linear-gradient(160deg, #FFF2B8 0%, var(--xmas-gold) 55%, var(--xmas-gold-warm) 100%);
   border: 2.5px solid var(--sx-black);
   border-radius: 999px;
-  box-shadow: 4px 4px 0 var(--sx-black-shadow);
+  box-shadow:
+    4px 4px 0 var(--sx-black-shadow),
+    0 0 0 3px rgba(255, 200, 100, 0.16);
   font-family: var(--font-comfortaa), sans-serif;
   font-size: 13px;
   font-weight: 900;
@@ -520,12 +594,18 @@
   width: 17px;
   height: 17px;
   transition: transform 0.3s var(--ease-pop);
+  color: var(--xmas-red);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .infinite-loader-wrap .load-more-btn:hover {
     transform: translate3d(-2px, -2px, 0);
-    box-shadow: 6px 6px 0 var(--sx-black-shadow);
+    box-shadow:
+      6px 6px 0 var(--sx-black-shadow),
+      0 0 0 4px rgba(255, 200, 100, 0.22);
+  }
+  .infinite-loader-wrap .load-more-btn:hover::before {
+    transform: translateX(120%);
   }
   .infinite-loader-wrap .load-more-btn:hover .more-circle::after,
   .infinite-loader-wrap .load-more-btn:hover .more-circle .ink-ico {
@@ -545,9 +625,9 @@
   outline-offset: 4px;
 }
 
-/* ───────────────────────────────────────────
-   BACK TO TOP — fixed icon, always smooth, no jank
-─────────────────────────────────────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   BACK TO TOP â€” Christmas bauble
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .to-top {
   --face: var(--paper);
   position: fixed;
@@ -583,6 +663,7 @@
   transform: translate(2.5px, 3px);
 }
 
+/* bauble face with Christmas gold gradient */
 .to-top::after {
   content: "";
   position: absolute;
@@ -590,7 +671,15 @@
   z-index: -1;
   border: 2.5px solid var(--sx-black);
   border-radius: 50%;
-  background: var(--face);
+  background:
+    radial-gradient(circle at 32% 28%,
+      #FFFDF0 0%,
+      #FFE7A8 28%,
+      var(--xmas-gold) 62%,
+      #C99A2E 100%);
+  box-shadow:
+    inset -3px -5px 8px rgba(0, 0, 0, 0.22),
+    inset 3px 4px 8px rgba(255, 255, 255, 0.5);
   transition: transform 0.3s var(--ease-pop);
 }
 
@@ -604,7 +693,8 @@
   width: 24px;
   height: 24px;
   display: block;
-  color: var(--sx-black);
+  color: var(--ink);
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.5));
 }
 
 .to-top.is-visible {
@@ -633,9 +723,9 @@
   .to-top .ink-btn-ico { width: 22px; height: 22px; }
 }
 
-/* ───────────────────────────────────────────
-   BADGE BUTTONS (search · profile)
-─────────────────────────────────────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   BADGE BUTTONS (search Â· profile) â€” Christmas
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .topbar-r .sx-btn {
   --tone: var(--paper);
   appearance: none;
@@ -653,9 +743,9 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.topbar-r .sx-btn.is-search { --tone: var(--yellow); }
-.topbar-r .sx-btn.is-search.is-on { --tone: var(--coral); }
-.topbar-r .sx-btn.is-profile { --tone: #C7B4FF; }
+.topbar-r .sx-btn.is-search { --tone: var(--xmas-gold); }
+.topbar-r .sx-btn.is-search.is-on { --tone: var(--xmas-red); }
+.topbar-r .sx-btn.is-profile { --tone: var(--xmas-green-bright); }
 .topbar-r .sx-btn.is-user { --tone: var(--paper); }
 
 .sx-badge {
@@ -680,19 +770,32 @@
   overflow: hidden;
   border: 2.5px solid var(--ink);
   border-radius: 50%;
-  background: var(--tone);
-  transition: transform 0.3s var(--ease-pop);
+  background:
+    radial-gradient(circle at 32% 28%,
+      rgba(255, 255, 255, 0.7) 0%,
+      rgba(255, 255, 255, 0.15) 35%,
+      transparent 55%),
+    var(--tone);
+  box-shadow:
+    inset -2px -3px 6px rgba(0, 0, 0, 0.14),
+    inset 2px 3px 6px rgba(255, 255, 255, 0.55);
+  transition: transform 0.3s var(--ease-pop), box-shadow 0.3s ease;
 }
 .sx-art {
   display: block;
   width: 30px;
   height: 30px;
   flex-shrink: 0;
+  filter: drop-shadow(0 1px 0 rgba(27, 42, 65, 0.15));
 }
 
 @media (hover: hover) and (pointer: fine) {
   .topbar-r .sx-btn:hover .sx-badge-face {
     transform: translate3d(0, -3px, 0);
+    box-shadow:
+      inset -2px -3px 6px rgba(0, 0, 0, 0.14),
+      inset 2px 3px 6px rgba(255, 255, 255, 0.55),
+      0 0 0 3px rgba(255, 200, 100, 0.35);
   }
 }
 .topbar-r .sx-btn:active .sx-badge-face {
@@ -708,9 +811,9 @@
   .sx-art { width: 27px; height: 27px; }
 }
 
-/* ══════════════════════════════════════════════════════════════
-   GAME CARDS — never clip the hover lift
-══════════════════════════════════════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   GAME CARDS â€” never clip the hover lift
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 .games-grid,
 .hrow-track {
   overflow-clip-margin: 24px;
@@ -726,9 +829,29 @@
   margin-top: -14px;
 }
 
-/* ══════════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   CHRISTMAS SNOWFLAKE ACCENTS â€” tiny decorative touches
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+/* tiny snowflake before section titles (tasteful, not noisy) */
+.home-row-heading::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: -4px;
+  border-radius: 50%;
+  background: var(--xmas-ice);
+  box-shadow:
+    0 0 6px var(--xmas-frost-glow),
+    inset 0 0 2px rgba(255, 255, 255, 0.9);
+  flex-shrink: 0;
+  animation: xmasTwinkle 3.2s ease-in-out infinite;
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    REDUCED MOTION
-══════════════════════════════════════════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 @media (prefers-reduced-motion: reduce) {
   .event-card,
   .event-strip-ico,
@@ -737,8 +860,41 @@
   .event-body,
   .to-top,
   .sx-badge-face,
-  .load-more-btn {
+  .load-more-btn,
+  .home-row-heading::before {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   LITE MODE â€” weak phones
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+html.lite .topbar-search-drop,
+html.lite .event-card,
+html.lite .load-more-btn,
+html.lite .to-top,
+html.lite .sx-badge-face {
+  transition-duration: 0.1s !important;
+}
+
+html.lite .home-row-heading::before {
+  animation: none !important;
+  box-shadow: 0 0 0 1px rgba(191, 227, 255, 0.7);
+}
+
+html.lite .load-more-btn::before {
+  display: none;
+}
+
+html.lite .event-card::after {
+  filter: none;
+}
+
+html.lite .event-card::before {
+  background-image: none;
+}
+
+html.lite .topbar-search-drop::before {
+  display: none;
 }

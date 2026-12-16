@@ -924,7 +924,7 @@ export default function CopyrightPage() {
             }}
             aria-label="Go to SHARX home"
           >
-            <img src="/sharx-logo.webp" alt="SHARX" />
+            <img src="/sharx-logo-christmas.webp" alt="SHARX" />
           </button>
 
           <button type="button" className="sx-back" onClick={handleBack}>

@@ -72,7 +72,7 @@ export const metadata = {
     description: "Free games at Sharx — colorful fun, hand-drawn for you.",
     images: [
       {
-        url: "/sharx-logo.webp",
+        url: "/sharx-logo-christmas.webp",
         width: 1200,
         height: 630,
         alt: "Sharx - Free Online Games",
@@ -83,7 +83,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Crayon Sharx - Free Online Games, Play Now",
     description: "Free games at Sharx — colorful fun, hand-drawn for you.",
-    images: ["/sharx-logo.webp"],
+    images: ["/sharx-logo-christmas.webp"],
   },
 };
 
@@ -102,7 +102,7 @@ const jsonLd = {
     "@type": "Organization",
     name: "Sharx",
     url: "https://sharx.in",
-    logo: { "@type": "ImageObject", url: "https://sharx.in/sharx-logo.webp" },
+    logo: { "@type": "ImageObject", url: "https://sharx.in/sharx-logo-christmas.webp" },
   },
 };
 

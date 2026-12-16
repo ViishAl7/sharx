@@ -422,7 +422,7 @@ function WelcomeScreen({ onEnter }) {
       <div className="w-stack">
         <div className="w-logo">
           <img
-            src="/sharx-logo.webp"
+            src="/sharx-logo-christmas.webp"
             alt="SHARX"
             width={132}
             height={132}

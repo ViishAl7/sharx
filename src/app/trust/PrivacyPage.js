@@ -1061,7 +1061,7 @@ export default function Privacy() {
               onClick={goHome}
               aria-label="Go to Sharx home"
             >
-              <img src="/sharx-logo.webp" alt="SHARX Logo" />
+              <img src="/sharx-logo-christmas.webp" alt="SHARX Logo" />
             </button>
             <button className="nav-btn" onClick={handleBack}>
               <ArrowLeft size={14} strokeWidth={2.6} /> Back
@@ -1240,7 +1240,7 @@ export default function Privacy() {
                   onClick={goHome}
                   aria-label="Go to Sharx home"
                 >
-                  <img src="/sharx-logo.webp" alt="Sharx" draggable={false} />
+                  <img src="/sharx-logo-christmas.webp" alt="Sharx" draggable={false} />
                 </button>
 
                 <nav className="footer-links" aria-label="Footer navigation">

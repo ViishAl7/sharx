@@ -680,7 +680,7 @@ const [signupSuccess, setSignupSuccess] = useState("");
             {/* Logo */}
             <div className="pv-logo" style={{ animationDelay: "0.06s" }}>
               <Image
-                src="/sharx-logo.webp"
+                src="/sharx-logo-christmas.webp"
                 alt="Sharx"
                 width={96}
                 height={96}

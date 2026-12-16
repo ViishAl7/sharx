@@ -335,7 +335,7 @@ export default function ProfilePage() {
             onClick={() => router.push("/")}
             aria-label="Go home"
           >
-            <img src="/sharx-logo.webp" alt="Sharx" width={36} height={36} />
+            <img src="/sharx-logo-christmas.webp" alt="Sharx" width={36} height={36} />
           </button>
 
           <div className="shx-pp-nav-btns">

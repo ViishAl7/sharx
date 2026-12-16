@@ -1,6 +1,6 @@
 "use client";
 
-// src/legacy/Home.js — SHARX · Crayon · Clean · Playful (performance build)
+// src/legacy/Home.js — SHARX · Christmas Edition · ChristmasFX physics engine · Performance build
 
 import React, {
   useState,
@@ -22,10 +22,10 @@ import Sidebar, { getCategoryIcon } from "./Sidebar";
 import { RowCard } from "./Homerows";
 import SharxAvatar from "./SharxAvatar";
 import OnboardingCard from "./OnboardingCard";
-import AnnouncementBanner from "./announcement";
-import "./announcement.css";
 import "./Home.css";
 import "./Homeextras.css";
+import ChristmasFX, { useHolidaySeason, useIsHoliday } from "./ChristmasFX";
+import AnnouncementBanner from "./announcement";
 
 const ProfileSidePanel = lazy(() => import("./ProfileSidePanel"));
 const SidePanel = lazy(() => import("./SidePanel"));
@@ -371,6 +371,7 @@ const InfiniteLoader = memo(function InfiniteLoader({
 ───────────────────────────────────────────── */
 const Footer = memo(function Footer() {
   const year = useMemo(() => new Date().getFullYear(), []);
+  const xmas = useIsHoliday();
 
   return (
     <footer className="site-footer footer-in">
@@ -378,7 +379,7 @@ const Footer = memo(function Footer() {
         <div className="footer-row">
           <Link href="/" className="footer-logo" aria-label="Go to Sharx home">
             <Image
-              src="/sharx-logo.webp"
+              src={xmas ? "/sharx-logo-christmas.webp" : "/sharx-logo.webp"}
               alt="Sharx"
               width={46}
               height={46}
@@ -417,15 +418,14 @@ export default function Home({
   const { user, authLoading, logout: authLogout } = useAuth();
   const { profile, updateProfile } = useProfile();
 
+  const holidayOn = useHolidaySeason();
+
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  /* ───────── LITE MODE ─────────
-     Weak phones (<=2GB RAM, <=4 cores, or Data Saver on) get the class "lite"
-     on <html>. The CSS then switches off decorative animations / effects.
-     Test it anywhere with  ?lite=1   (force on)  or  ?lite=0  (force off). */
+  /* ───────── LITE MODE ───────── */
   useEffect(() => {
     try {
       const nav = navigator;
@@ -444,7 +444,7 @@ export default function Home({
     } catch {}
   }, []);
 
-  /* Warm up the game player in idle time so the first game opens instantly */
+  /* Warm up the game player in idle time */
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
     const run = () => {
@@ -458,12 +458,7 @@ export default function Home({
     return () => window.clearTimeout(t);
   }, []);
 
-  /* ───────── Feedback popup ─────────
-     - Opens by itself a few seconds after the site loads (never over a game).
-     - After a successful submit it stays away for 30 days.
-     - If it is only closed, it stays away for the rest of that visit.
-     - Adding ?feedback=1 to the URL forces it open (handy for testing).
-     - After the popup closes following a submit, a confirmation toast appears. */
+  /* ───────── Feedback popup ───────── */
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [feedbackToast, setFeedbackToast] = useState(false);
   const feedbackSubmittedRef = useRef(false);
@@ -529,7 +524,6 @@ export default function Home({
 
     const timer = setTimeout(
       () => {
-        /* don't pop over a game that is being played */
         if (!forced && document.body.classList.contains("modal-open")) return;
         setFeedbackOpen(true);
       },
@@ -584,7 +578,6 @@ export default function Home({
   const pushedOwnHistoryRef = useRef(false);
   const fetchInFlightRef = useRef(false);
   const fetchAbortRef = useRef(null);
-  /* reuse the already-prepared list (no second prepareGames pass) */
   const allGamesRef = useRef(allGames);
   const currentPageRef = useRef(
     Math.max(1, Math.ceil(initialGames.length / PAGE_SIZE))
@@ -1020,8 +1013,7 @@ export default function Home({
     return () => window.cancelAnimationFrame(frame);
   }, [allGames, initialActiveGame]);
 
-  /* Search filtering runs on a deferred value: typing stays instant even on
-     slow phones, the grid catches up right after. */
+  /* Deferred search — typing stays instant even on slow phones */
   const deferredSearch = useDeferredValue(search);
   const searchLower = useMemo(
     () => deferredSearch.trim().toLowerCase(),
@@ -1096,8 +1088,14 @@ export default function Home({
   const topVisible = showTop && !activeGame;
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell${holidayOn ? " christmas-mode" : ""}`}>
       <div className="bg-scene" aria-hidden="true" />
+
+      {/* 🌲🌙 Poore page ka background: barfili raat, jungle, cabin — code se, asli physics */}
+      {/* v6: page ka background ab simple (brand cream) + sirf barf — ChristmasBG scene band */}
+
+      {/* ❄️💡🎄 Barf + jamna + lights ki ladi + ornaments — ek canvas, asli physics */}
+      {holidayOn && <ChristmasFX />}
 
       <Sidebar
         categories={categories}
@@ -1197,6 +1195,7 @@ export default function Home({
         <main className="page-content">
           <h1 className="sr-only">Sharx — Play Free Online Games</h1>
 
+          {/* 🎅🎁 Christmas banner (off-season: purana banner) */}
           <AnnouncementBanner />
 
           <OnboardingCard

@@ -1718,7 +1718,7 @@ export default function ContactPage() {
               onClick={goHome}
               aria-label="Go to Sharx home"
             >
-              <Image src="/sharx-logo.webp" alt="Sharx" width={62} height={62} />
+              <Image src="/sharx-logo-christmas.webp" alt="Sharx" width={62} height={62} />
             </button>
             <button className="nav-back" onClick={handleBack}>
               <ArrowLeft size={13} strokeWidth={2.6} /> Back
@@ -2130,7 +2130,7 @@ export default function ContactPage() {
                   onClick={goHome}
                   aria-label="Go to Sharx home"
                 >
-                  <Image src="/sharx-logo.webp" alt="Sharx" width={62} height={42} draggable={false} />
+                  <Image src="/sharx-logo-christmas.webp" alt="Sharx" width={62} height={42} draggable={false} />
                 </button>
 
                 <nav className="footer-links" aria-label="Footer navigation">

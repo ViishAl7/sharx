@@ -763,7 +763,7 @@ export default function Privacy() {
           <div className="nav-wrap">
             <div className="nav-left">
               <div className="nav-logo" onClick={() => router.push("/")}>
-                <img src="/sharx-logo.webp" alt="Sharx" />
+                <img src="/sharx-logo-christmas.webp" alt="Sharx" />
               </div>
               <span className="nav-label">Privacy</span>
             </div>
@@ -885,10 +885,10 @@ export default function Privacy() {
 
                 <div className="shark-tank" onClick={() => router.push("/")}>
                   <div className="footer-logo">
-                    <img src="/sharx-logo.webp" alt="Sharx" draggable={false} />
+                    <img src="/sharx-logo-christmas.webp" alt="Sharx" draggable={false} />
                   </div>
                   <div className="shark-reflection">
-                    <img src="/sharx-logo.webp" alt="" draggable={false} />
+                    <img src="/sharx-logo-christmas.webp" alt="" draggable={false} />
                   </div>
                   <div className="water-wrap">
                     <svg className="wave-svg" viewBox="0 0 200 24" preserveAspectRatio="none">

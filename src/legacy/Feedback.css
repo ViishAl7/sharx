@@ -1,6 +1,6 @@
 /* =========================================
-   SHARX — CRAYON FEEDBACK (premium)
-   Matches sharx.in · Comfortaa · cream paper · navy ink
+   SHARX â€” CRAYON FEEDBACK (premium)
+   Matches sharx.in Â· Comfortaa Â· cream paper Â· navy ink
 ========================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap');
@@ -1049,6 +1049,353 @@
   }
 }
 
+/* =========================================
+   ðŸŽ„ CHRISTMAS SNOW THEME (1 Dec to 6 Jan, ?xmas=1 / ?xmas=0)
+   Same crayon look: navy ink, cream paper. Snow cap, fairy lights,
+   holly, candy-cane tape and soft snowfall behind the card.
+========================================= */
+
+.feedback-overlay.is-xmas,
+.feedback-floating-button.is-xmas,
+.feedback-toast.is-xmas {
+  --fb-red: #e8584a;
+  --fb-red-soft: #ffd9d3;
+  --fb-pine: #5fbf8a;
+  --fb-pine-soft: #d9f2e3;
+  --fb-snow: #ffffff;
+  --fb-snow-shade: #dde8f7;
+}
+
+/* Night-sky backdrop instead of the flat tint */
+.feedback-overlay.is-xmas {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(44, 70, 128, 0.55), transparent 60%),
+    rgba(14, 24, 50, 0.66);
+}
+
+/* Snowfall sits behind the card and never takes a click */
+.fb-snowfield {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.feedback-overlay.is-xmas .feedback-modal {
+  z-index: 1;
+  /* tiny snowflake dots in place of plain paper dots */
+  background-image:
+    radial-gradient(rgba(122, 167, 255, 0.13) 1.3px, transparent 1.6px),
+    radial-gradient(rgba(26, 39, 68, 0.045) 1.1px, transparent 1.3px);
+  background-size: 26px 26px, 18px 18px;
+  background-position: 9px 7px, 0 0;
+}
+
+/* ---------- Snow cap (card, button and toast) ---------- */
+.fb-snowcap {
+  position: absolute;
+  top: -15px;
+  left: -7px;
+  z-index: 3;
+  width: calc(100% + 14px);
+  height: 34px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.fb-snowcap-fill {
+  fill: var(--fb-snow, #fff);
+  stroke: var(--fb-ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.fb-snowcap-shade {
+  fill: var(--fb-snow-shade, #dde8f7);
+  opacity: 0.9;
+}
+
+.fb-snowcap.is-small {
+  top: -11px;
+  left: -5px;
+  width: calc(100% + 10px);
+  height: 22px;
+}
+
+.fb-snowcap.is-small .fb-snowcap-fill {
+  stroke-width: 2.5;
+}
+
+/* ---------- Fairy lights under the snow ---------- */
+.fb-lights {
+  position: absolute;
+  top: 14px;
+  left: 26px;
+  right: 26px;
+  z-index: 2;
+  height: 30px;
+  pointer-events: none;
+}
+
+.fb-lights-wire {
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: 14px;
+  overflow: visible;
+}
+
+.fb-lights-wire path {
+  fill: none;
+  stroke: var(--fb-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.fb-bulb {
+  position: absolute;
+  top: 9px;
+  left: var(--x);
+  width: 10px;
+  height: 14px;
+  margin-left: -5px;
+  border: 2px solid var(--fb-ink);
+  border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
+  background: var(--c);
+}
+
+/* little socket */
+.fb-bulb::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 6px;
+  height: 4px;
+  margin-left: -3px;
+  border-radius: 1.5px;
+  background: var(--fb-ink);
+}
+
+/* glow: only opacity animates */
+.fb-bulb::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--c) 0%, transparent 68%);
+  opacity: 0.25;
+  animation: sharxFbTwinkle 1.6s ease-in-out infinite alternate;
+  animation-delay: var(--d);
+}
+
+.feedback-overlay.is-xmas .feedback-scroll {
+  padding-top: 54px;
+}
+
+.feedback-overlay.is-xmas .feedback-close {
+  top: 26px;
+  z-index: 4;
+}
+
+.feedback-overlay.is-xmas .feedback-fade.is-top {
+  height: 52px;
+}
+
+/* ---------- Doodles: candy-cane tape and holly ---------- */
+.feedback-overlay.is-xmas .feedback-modal::before {
+  top: auto;
+  bottom: -17px;
+  left: 40px;
+  width: 64px;
+  height: 18px;
+  border: 3px solid var(--fb-ink);
+  border-radius: 8px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--fb-red) 0 7px,
+    #fff 7px 14px
+  );
+  transform: rotate(-4deg);
+}
+
+.feedback-overlay.is-xmas .feedback-modal::after {
+  right: 26px;
+  bottom: -24px;
+  width: 58px;
+  height: 34px;
+  border: 0;
+  border-radius: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 34'%3E%3Cg stroke='%231a2744' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath fill='%235fbf8a' d='M29 17 C24 10 16 9 8 11 C10 13 9 15 6 16 C9 17 10 19 8 21 C16 23 24 22 29 17Z'/%3E%3Cpath fill='%2348a674' d='M29 17 C34 10 42 9 50 11 C48 13 49 15 52 16 C49 17 48 19 50 21 C42 23 34 22 29 17Z'/%3E%3Ccircle fill='%23e8584a' cx='25' cy='21' r='4.5'/%3E%3Ccircle fill='%23e8584a' cx='33' cy='21' r='4.5'/%3E%3Ccircle fill='%23e8584a' cx='29' cy='14' r='4.5'/%3E%3C/g%3E%3Ccircle fill='%23fff' cx='27.5' cy='12.5' r='1.2'/%3E%3Ccircle fill='%23fff' cx='23.5' cy='19.5' r='1.2'/%3E%3Ccircle fill='%23fff' cx='31.5' cy='19.5' r='1.2'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transform: rotate(-6deg);
+}
+
+/* ---------- Festive accents ---------- */
+.feedback-overlay.is-xmas .feedback-notice-icon {
+  background: #eaf2ff;
+  color: var(--fb-ink);
+}
+
+.feedback-overlay.is-xmas .feedback-notice-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+}
+
+.feedback-overlay.is-xmas .feedback-eyebrow::before {
+  background: var(--fb-red);
+}
+
+.feedback-overlay.is-xmas .feedback-modal h2 {
+  text-shadow: 3px 3px 0 var(--fb-red-soft);
+}
+
+.feedback-overlay.is-xmas .feedback-rating,
+.feedback-overlay.is-xmas .feedback-recommend {
+  border-top-color: rgba(122, 167, 255, 0.35);
+}
+
+.feedback-overlay.is-xmas .feedback-recommend {
+  border-bottom-color: rgba(122, 167, 255, 0.35);
+}
+
+.feedback-overlay.is-xmas .feedback-options button:nth-child(1) { background: var(--fb-pine-soft); }
+.feedback-overlay.is-xmas .feedback-options button:nth-child(3) { background: var(--fb-red-soft); }
+.feedback-overlay.is-xmas .feedback-options button:nth-child(1).is-selected { background: var(--fb-pine); }
+.feedback-overlay.is-xmas .feedback-options button:nth-child(3).is-selected { background: var(--fb-red); color: #fff; }
+
+.feedback-overlay.is-xmas .feedback-message textarea {
+  background: #f6f9ff;
+}
+
+/* Submit: red with a little snow on top */
+.feedback-overlay.is-xmas .feedback-submit,
+.feedback-overlay.is-xmas .feedback-success > button {
+  background: var(--fb-red);
+  color: #fff;
+  margin-top: 30px;
+}
+
+.feedback-overlay.is-xmas .feedback-submit::before,
+.feedback-overlay.is-xmas .feedback-success > button::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 18px;
+  right: 18px;
+  height: 14px;
+  border: 2.5px solid var(--fb-ink);
+  border-bottom: 0;
+  border-radius: 12px 14px 0 0 / 10px 12px 0 0;
+  background:
+    radial-gradient(circle at 12% 100%, #fff 6px, transparent 6.5px),
+    radial-gradient(circle at 88% 100%, #fff 6px, transparent 6.5px),
+    #fff;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .feedback-overlay.is-xmas .feedback-submit:hover:not(:disabled),
+  .feedback-overlay.is-xmas .feedback-success > button:hover {
+    background: #f0705f;
+  }
+}
+
+.feedback-overlay.is-xmas .feedback-spinner {
+  border-color: rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+}
+
+.feedback-overlay.is-xmas .feedback-success-icon {
+  background: var(--fb-pine);
+}
+
+.feedback-overlay.is-xmas .feedback-success-tag {
+  background: var(--fb-pine-soft);
+}
+
+.feedback-xmas-wish {
+  margin-top: 12px !important;
+  color: var(--fb-red) !important;
+  font-weight: 700 !important;
+}
+
+/* ---------- Floating button ---------- */
+.feedback-floating-button.is-xmas {
+  overflow: visible;
+  background: var(--fb-red);
+  color: #fff;
+  padding-top: 15px;
+}
+
+@media (hover: hover) {
+  .feedback-floating-button.is-xmas:hover {
+    background: #f0705f;
+  }
+}
+
+.fb-btn-flake {
+  display: inline-grid;
+  place-items: center;
+}
+
+.fb-btn-flake svg {
+  width: 17px;
+  height: 17px;
+  animation: sharxFbSpinSlow 9s linear infinite;
+}
+
+/* ---------- Toast ---------- */
+.feedback-toast.is-xmas {
+  overflow: visible;
+  padding-top: 18px;
+}
+
+.feedback-toast.is-xmas .feedback-toast-icon {
+  background: var(--fb-pine);
+}
+
+@keyframes sharxFbTwinkle {
+  from { opacity: 0.15; }
+  to { opacity: 0.85; }
+}
+
+@keyframes sharxFbSpinSlow {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 600px) {
+  .fb-lights {
+    left: 18px;
+    right: 18px;
+  }
+
+  .fb-bulb:nth-of-type(even) {
+    display: none;
+  }
+
+  .feedback-overlay.is-xmas .feedback-scroll {
+    padding-top: 50px;
+  }
+
+  .feedback-overlay.is-xmas .feedback-modal::before {
+    left: 24px;
+  }
+}
+
+/* Lite mode: keep the look, drop the motion */
+html.lite .fb-snowfield {
+  display: none;
+}
+
+html.lite .fb-bulb::after,
+html.lite .fb-btn-flake svg {
+  animation: none;
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .feedback-overlay,
@@ -1056,9 +1403,14 @@
   .feedback-overlay *::before,
   .feedback-overlay *::after,
   .feedback-floating-button,
+  .feedback-floating-button *,
   .feedback-toast {
     animation: none !important;
     transition: none !important;
+  }
+
+  .fb-snowfield {
+    display: none;
   }
 
   .feedback-confetti {

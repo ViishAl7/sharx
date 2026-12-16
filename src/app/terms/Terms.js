@@ -981,7 +981,7 @@ export default function Terms() {
               onClick={() => router.push("/")}
               aria-label="Go to Sharx home"
             >
-              <img src="/sharx-logo.webp" alt="SHARX Logo" />
+              <img src="/sharx-logo-christmas.webp" alt="SHARX Logo" />
             </button>
             <button className="nav-btn" onClick={handleBack}>
               <ArrowLeft size={14} strokeWidth={2.6} /> Back
@@ -1169,7 +1169,7 @@ export default function Terms() {
               <div className="footer-grid">
                 <div className="footer-left">
                   <div className="footer-logo" onClick={() => router.push("/")}>
-                    <img src="/sharx-logo.webp" alt="Sharx" draggable={false} />
+                    <img src="/sharx-logo-christmas.webp" alt="Sharx" draggable={false} />
                   </div>
 
                   <div className="footer-socials">

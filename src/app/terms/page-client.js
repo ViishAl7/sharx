@@ -765,7 +765,7 @@ export default function Terms() {
             onClick={() => router.push("/")}
             aria-label="Go to SHARX home"
           >
-            <img src="/sharx-logo.webp" alt="SHARX" />
+            <img src="/sharx-logo-christmas.webp" alt="SHARX" />
           </button>
           <button type="button" className="tp-back" onClick={handleBack}>
             <ArrowLeft size={14} strokeWidth={2.8} />
