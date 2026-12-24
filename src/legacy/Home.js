@@ -495,42 +495,7 @@ export default function Home({
     } catch {}
   }, []);
 
-  useEffect(() => {
-    if (!mounted) return undefined;
-
-    let skip = false;
-    let forced = false;
-
-    try {
-      forced =
-        new URLSearchParams(window.location.search).get("feedback") === "1";
-
-      if (!forced) {
-        const submittedAt = Number(
-          localStorage.getItem(FEEDBACK_SUBMITTED_KEY) || 0
-        );
-
-        if (submittedAt && Date.now() - submittedAt < FEEDBACK_QUIET_MS) {
-          skip = true;
-        }
-
-        if (sessionStorage.getItem(FEEDBACK_SEEN_KEY) === "1") skip = true;
-      }
-    } catch {
-      /* storage blocked: just show it */
-    }
-
-    if (skip) return undefined;
-
-    const timer = setTimeout(
-      () => {
-        if (!forced && document.body.classList.contains("modal-open")) return;
-        setFeedbackOpen(true);
-      },
-      forced ? 800 : FEEDBACK_OPEN_DELAY_MS
-    );
-    return () => clearTimeout(timer);
-  }, [mounted]);
+  // Feedback popup opens only when the user clicks the Feedback button.
 
   useEffect(() => () => clearTimeout(feedbackToastTimer.current), []);
 
