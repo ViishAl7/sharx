@@ -1151,7 +1151,7 @@ html.christmas .footer-body::before {
   .footer-copyright:hover { color: var(--ink); }
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â• FEEDBACK FLOATING BUTTON â€” festive â•â•â•â•â•â•â•â•â•â•â•â• */
+/* â•â•â•â•â•â•â•â•â•â•â•â• FEEDBACK FLOATING BUTTON â•â•â•â•â•â•â•â•â•â•â•â• */
 .feedback-floating-button {
   position: fixed;
   right: 24px;
@@ -1162,15 +1162,17 @@ html.christmas .footer-body::before {
   justify-content: center;
   gap: 8px;
   padding: 13px 22px;
-  border: 3px solid var(--ink);
+  border: 3px solid #1a2744;
   border-radius: 99px;
-  background: var(--xmas-red);
-  color: #FFF9EC;
+  /* v25: shuru se hi wahi peela jo Feedback.css baad mein lagata hai
+     (pehle laal dikhta tha, phir peela ho jaata tha) */
+  background: #ffd966;
+  color: #1a2744;
   font-family: var(--font-comfortaa), "Comfortaa", system-ui, sans-serif;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 3px 4px 0 var(--ink);
+  box-shadow: 3px 4px 0 #1a2744;
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
   animation: fbBtnIn 0.4s var(--ease-soft) 0.6s backwards;
   -webkit-tap-highlight-color: transparent;
@@ -1180,8 +1182,8 @@ html.christmas .footer-body::before {
 @media (hover: hover) {
   .feedback-floating-button:hover {
     transform: translate(-1px, -2px);
-    background: var(--xmas-berry);
-    box-shadow: 4px 6px 0 var(--ink);
+    background: #ffe9a0;
+    box-shadow: 4px 6px 0 #1a2744;
   }
 }
 
@@ -1709,5 +1711,33 @@ body.modal-open .xbg-canvas { visibility: hidden; }
 }
 html.christmas .section-panel.has-pile::before { display: none; }
 /* content-visibility:auto upar nikla dher kaat deta â†’ pile wale panels pe band */
-html.christmas .section-panel.has-pile { content-visibility: visible; }
+.section-panel.has-pile { content-visibility: visible; }
+
+/* barf ka gola pakda hua (ChristmasFX) */
+html.xfx-grabbing,
+html.xfx-grabbing * {
+  cursor: grabbing !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+/* barf ke dher apni GPU layer pe (badalne pe panel dobara na bane) */
+.xfx-pile {
+  will-change: transform;
+  transform: translateZ(0);
+}
 body.modal-open .xfx-pile { visibility: hidden; }
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   v24 Â· SAAF LOOK â€” saari sajawat hatai. Page ka apna design, upar sirf
+   asli barf (ChristmasFX) + "Merry Christmas" banner (announcement.js).
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+body .bg-scene {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(255, 255, 255, 0.7), transparent 65%),
+    linear-gradient(180deg, #EDF4FC 0%, #E7F0FA 55%, #E1ECF7 100%);
+}
+body .bg-scene::before,
+body .shx-onb::after,
+body .home-row-heading::before {
+  display: none;
+}

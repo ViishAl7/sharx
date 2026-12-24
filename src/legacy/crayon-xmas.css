@@ -1,0 +1,174 @@
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   SHARX HOME Â· CRAYON CHRISTMAS SKIN
+   Sirf html.christmas pe lagta hai (1 Dec â€“ 6 Jan, ?xmas=1 / ?xmas=0).
+   Poora page ek hi crayon kahani mein: cream kaagaz, navy crayon ki
+   haath wali lakeerein, hatch wali parchhaiyaan, laal-hara-sona Christmas.
+   Speed: sab static (koi animated filter/blur nahi), sirf opacity/transform.
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+html.christmas {
+  /* kaagaz ka daana (ek baar render, scroll pe kuch nahi badalta) */
+  /* v23: SVG filter ki jagah ek chhoti si image (scroll pe GPU ko kaam nahi) */
+  --cr-paper: url("/xmas-paper.webp");
+  /* crayon hatch (parchhai ke liye) */
+  --cr-hatch: repeating-linear-gradient(-48deg, rgba(27, 42, 65, 0.92) 0 1.6px, transparent 1.6px 4.2px);
+  --cr-hatch-red: repeating-linear-gradient(-48deg, #C8323C 0 1.8px, transparent 1.8px 4.4px);
+  --cr-hatch-green: repeating-linear-gradient(-48deg, #2F8A5B 0 1.8px, transparent 1.8px 4.4px);
+  /* haath se kheenchi crayon wali lehrati lakeer (heading ke neeche) */
+  --cr-squiggle: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'><path d='M2 8 C 14 2, 24 13, 36 7 S 58 2, 70 8 S 94 13, 106 6 S 116 5, 118 7' fill='none' stroke='%23E63946' stroke-width='3.2' stroke-linecap='round' opacity='0.9'/><path d='M3 10 C 16 5, 26 14, 38 9 S 60 4, 72 10 S 96 14, 108 8' fill='none' stroke='%232F8A5B' stroke-width='1.6' stroke-linecap='round' opacity='0.7'/></svg>");
+  --cr-radius: 24px 30px 22px 28px / 28px 22px 30px 24px; /* thoda tedha, jaise haath se bana */
+  --cr-radius-sm: 18px 22px 16px 20px / 20px 16px 22px 18px;
+}
+
+/* â”€â”€ kaagaz ki zameen â”€â”€ */
+html.christmas .bg-scene {
+  background:
+    var(--cr-paper),
+    radial-gradient(ellipse 60% 42% at 12% 4%, rgba(255, 217, 102, 0.22), transparent 62%),
+    radial-gradient(ellipse 55% 40% at 90% 8%, rgba(168, 207, 247, 0.28), transparent 64%),
+    radial-gradient(ellipse 60% 50% at 94% 98%, rgba(47, 138, 91, 0.1), transparent 66%),
+    radial-gradient(ellipse 52% 42% at 4% 94%, rgba(230, 57, 70, 0.09), transparent 68%),
+    #FEFCF7;
+}
+html.christmas .bg-scene::before {
+  /* v21: doodles hata diye â€” saaf kaagaz, sirf asli barf */
+  background-image: none;
+}
+
+/* â”€â”€ panels: kaagaz ka card, navy crayon kinara, hatch wali parchhai â”€â”€ */
+html.christmas .section-panel {
+  background: var(--cr-paper), #FFFDF8;
+  border: 2.6px solid var(--ink);
+  border-radius: var(--cr-radius);
+  box-shadow: none;
+}
+html.christmas .section-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(7px, 8px);
+  border-radius: var(--cr-radius);
+  background: var(--cr-hatch);
+  opacity: 0.55;
+  pointer-events: none;
+  /* sirf panel ke bahar wala hissa dikhe (panel ke upar hatch na aaye) */
+  -webkit-mask: linear-gradient(#000 0 0), linear-gradient(#000 0 0) -7px -8px / 100% 100% no-repeat;
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0), linear-gradient(#000 0 0) -7px -8px / 100% 100% no-repeat;
+  mask-composite: exclude;
+}
+
+/* â”€â”€ heading: crayon underline + thoda moti likhaawat â”€â”€ */
+html.christmas .home-row-title {
+  position: relative;
+  padding-bottom: 8px;
+  background: var(--cr-squiggle) left bottom / 120px 14px no-repeat;
+}
+
+/* â”€â”€ game cards: tedhe kinare, hatch parchhai, hover pe halka utthna â”€â”€ */
+html.christmas .row-card-thumb {
+  border: 2.4px solid var(--ink);
+  border-radius: var(--cr-radius-sm);
+  box-shadow: 4px 5px 0 -1px rgba(27, 42, 65, 0.85);
+  background: #FFFDF8;
+}
+html.christmas .row-card-thumb::after {
+  border-radius: var(--cr-radius-sm);
+}
+html.christmas .row-card-link:nth-child(3n + 1) .row-card-thumb { border-radius: 20px 24px 18px 26px / 24px 18px 26px 20px; }
+html.christmas .row-card-link:nth-child(3n + 2) .row-card-thumb { border-radius: 24px 18px 26px 20px / 18px 26px 20px 24px; }
+@media (hover: hover) and (pointer: fine) {
+  html.christmas .row-card-link:hover .row-card-thumb {
+    transform: translate3d(-2px, -3px, 0);
+    box-shadow: 7px 8px 0 -1px rgba(27, 42, 65, 0.9);
+  }
+}
+html.christmas .row-card-title {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+/* chip: crayon se bhara laal/hara tag */
+html.christmas .row-card-chip {
+  border: 2px solid var(--ink);
+  border-radius: 999px 860px 999px 900px;
+  background: var(--cr-hatch-red), #FF8B7B;
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(27, 42, 65, 0.6);
+}
+
+/* â”€â”€ buttons: crayon bhari goli â”€â”€ */
+html.christmas .load-more-btn,
+html.christmas .crayon-profile-btn,
+html.christmas .topbar-search-icon-btn,
+html.christmas .hamburger-btn {
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 4px 0 -1px var(--ink);
+}
+html.christmas .load-more-btn {
+  border-radius: 999px 900px 999px 940px;
+  background: var(--cr-hatch-green), #7BE5B5;
+  color: var(--ink);
+}
+html.christmas .load-more-btn:active,
+html.christmas .crayon-profile-btn:active,
+html.christmas .topbar-search-icon-btn:active,
+html.christmas .hamburger-btn:active {
+  transform: translate3d(2px, 3px, 0);
+  box-shadow: 1px 1px 0 -1px var(--ink);
+}
+
+/* â”€â”€ footer: kaagaz + upar crayon ki barf wali pahadiyaan â”€â”€ */
+html.christmas .site-footer {
+  background: var(--cr-paper), #FFFDF8;
+  border-top: 2.6px solid var(--ink);
+  position: relative;
+}
+/* v21: footer ki crayon pahadiyaan + card ke snowflake badge hata diye (saaf look) */
+html.christmas .site-footer::before,
+html.christmas .row-card-thumb::before {
+  display: none;
+}
+
+/* â”€â”€ v23 SPEED: jo cheezein baar baar banti hain unhe apni GPU layer do,
+   taaki unke badalne pe poora panel / background dobara na bane â”€â”€ */
+html.christmas .bg-scene {
+  will-change: transform;
+  transform: translateZ(0);
+}
+html.christmas .xfx-pile {
+  will-change: transform;
+  transform: translateZ(0);
+}
+html.christmas .section-panel::after {
+  will-change: transform;
+}
+
+/* â”€â”€ barf ka gola pakda hua (ChristmasFX) â”€â”€ */
+html.xfx-grabbing,
+html.xfx-grabbing * {
+  cursor: grabbing !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+/* â”€â”€ feedback ka tairta button â”€â”€ */
+html.christmas .feedback-floating-button {
+  border: 2.5px solid var(--ink);
+  border-radius: 999px 880px 999px 920px;
+  background: var(--cr-hatch-red), #FF8B7B;
+  box-shadow: 4px 5px 0 -1px var(--ink);
+}
+
+/* â”€â”€ onboarding card â”€â”€ */
+html.christmas .shx-onb {
+  background: var(--cr-paper), #FFFDF8;
+  border: 2.6px solid var(--ink);
+  border-radius: var(--cr-radius);
+}
+
+/* â”€â”€ halke phones / kam motion: hatch parchhai sadharan â”€â”€ */
+html.lite.christmas .section-panel::after { opacity: 0.35; }
+@media (prefers-reduced-motion: reduce) {
+  html.christmas .row-card-link:hover .row-card-thumb { transform: none; }
+}

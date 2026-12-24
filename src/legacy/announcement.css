@@ -1,8 +1,8 @@
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    SHARX ANNOUNCEMENT BANNER â€” light & smooth
    Only opacity/transform are animated (runs on GPU, no repaint).
-   + CHRISTMAS edition (.is-xmas, 1 Dec - 6 Jan): Santa ki sleigh,
-     photo-real scene + live barf, dhuaan, lights (announcement.js).
+   + CHRISTMAS edition (.is-xmas, 1 Dec - 6 Jan) v21: "Happy Holidays"
+     navy wax crayon + barf jo letters pe jamti hai (holiday-engine.js).
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 .shx-ann-banner {
@@ -131,18 +131,37 @@
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   ðŸŽ„ CHRISTMAS BANNER (.is-xmas) â€” sab code se (v9), koi image nahi
+   ðŸŽ„ CHRISTMAS BANNER (.is-xmas) â€” v21 "Happy Holidays" crayon, sab code se
    Banner ka naap fixed ratio pe: desktop 1792Ã—592,
-   phone (â‰¤640px) 928Ã—1152 â€” scene har naap pe khud banta hai.
+   phone (â‰¤640px) 928Ã—1000 â€” scene har naap pe khud banta hai.
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 .shx-ann-banner.is-xmas {
-  background: linear-gradient(180deg, #071022 0%, #13264A 60%, #3A4F72 100%);
+  background: linear-gradient(180deg, #15233A 0%, #1B2A41 55%, #24375A 100%);
   aspect-ratio: 1792 / 592;
   min-height: 0;
   height: auto;
   padding: 0;
-  cursor: default;
-  touch-action: manipulation;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* barf ka gola pakda hua */
+.shx-ann-banner.is-xmas.is-grabbing {
+  cursor: grabbing;
+}
+
+.shx-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .shx-ann-xmas-photo {
@@ -173,6 +192,12 @@
   z-index: 1;
   pointer-events: none;
   display: block;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.shx-ann-xmas-canvas.is-ready {
+  opacity: 1;
 }
 
 .is-xmas .shx-ann-content {
@@ -262,7 +287,7 @@
 /* Phone: lambi photo */
 @media (max-width: 640px) {
   .shx-ann-banner.is-xmas {
-    aspect-ratio: 928 / 1152;
+    aspect-ratio: 928 / 1000;
   }
 }
 
@@ -322,7 +347,8 @@ body.modal-open .shx-ann-xmas-canvas {
 }
 
 /* Lite / reduce-motion: photo ka fade bhi nahi */
-html.lite .shx-ann-xmas-photo {
+html.lite .shx-ann-xmas-photo,
+html.lite .shx-ann-xmas-canvas {
   transition: none;
 }
 

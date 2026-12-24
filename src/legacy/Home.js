@@ -24,7 +24,8 @@ import SharxAvatar from "./SharxAvatar";
 import OnboardingCard from "./OnboardingCard";
 import "./Home.css";
 import "./Homeextras.css";
-import ChristmasFX, { useHolidaySeason, useIsHoliday } from "./ChristmasFX";
+/* v24: Christmas skin (crayon-xmas.css) hata diya — page ka apna design, upar sirf barf + banner */
+import ChristmasFX, { useHolidaySeason } from "./ChristmasFX";
 import AnnouncementBanner from "./announcement";
 
 const ProfileSidePanel = lazy(() => import("./ProfileSidePanel"));
@@ -371,7 +372,6 @@ const InfiniteLoader = memo(function InfiniteLoader({
 ───────────────────────────────────────────── */
 const Footer = memo(function Footer() {
   const year = useMemo(() => new Date().getFullYear(), []);
-  const xmas = useIsHoliday();
 
   return (
     <footer className="site-footer footer-in">
@@ -379,7 +379,7 @@ const Footer = memo(function Footer() {
         <div className="footer-row">
           <Link href="/" className="footer-logo" aria-label="Go to Sharx home">
             <Image
-              src={xmas ? "/sharx-logo-christmas.webp" : "/sharx-logo.webp"}
+              src="/sharx-logo.webp"
               alt="Sharx"
               width={46}
               height={46}
@@ -1088,13 +1088,14 @@ export default function Home({
   const topVisible = showTop && !activeGame;
 
   return (
-    <div className={`app-shell${holidayOn ? " christmas-mode" : ""}`}>
+    <div className="app-shell">
       <div className="bg-scene" aria-hidden="true" />
 
       {/* 🌲🌙 Poore page ka background: barfili raat, jungle, cabin — code se, asli physics */}
       {/* v6: page ka background ab simple (brand cream) + sirf barf — ChristmasBG scene band */}
 
       {/* ❄️💡🎄 Barf + jamna + lights ki ladi + ornaments — ek canvas, asli physics */}
+      {/* ❄️ sirf barf (1 Dec - 6 Jan): girti hai, panels pe jamti hai, gola bana ke phenk sakte ho */}
       {holidayOn && <ChristmasFX />}
 
       <Sidebar
