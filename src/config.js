@@ -18,9 +18,16 @@ export const COMMUNITY_API_BASE = (
   "http://localhost:4100"
 ).replace(/\/+$/, "");
 
-/* Games / embed root */
+/* Dedicated Games API — never fall back to the Community/Auth server. */
+const DEFAULT_GAMES_API =
+  process.env.NODE_ENV === "development"
+    ? LOCAL_API
+    : "https://sharx-games-api.onrender.com";
+
 export const GAMES_BASE = (
-  process.env.NEXT_PUBLIC_GAMES_BASE || API_BASE
+  process.env.NODE_ENV === "development"
+    ? process.env.NEXT_PUBLIC_GAMES_BASE || DEFAULT_GAMES_API
+    : DEFAULT_GAMES_API
 ).replace(/\/+$/, "");
 
 export default {

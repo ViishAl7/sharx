@@ -73,22 +73,9 @@ function toPositiveInt(value, fallback, max) {
 /* ═══════════════════════════════════════════════════════════════
    Backend path resolver
 ═══════════════════════════════════════════════════════════════ */
-const normalizePrefix = (value) => {
-  const trimmed = String(value ?? "").trim().replace(/\/+$/, "");
-  if (!trimmed) return "";
-  return trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
-};
-
-const PINNED_PREFIX =
-  process.env.GAMES_API_PREFIX !== undefined
-    ? normalizePrefix(process.env.GAMES_API_PREFIX)
-    : null;
-
-/* Order matters: the configured base as-is first, then common prefixes. */
-const CANDIDATE_PREFIXES = ["", "/api/v1", "/api"];
-
-/* Remembered after the first successful call, so later calls make one request. */
-let workingPrefix = PINNED_PREFIX;
+/* Confirmed Games API routes are mounted at root. */
+const CANDIDATE_PREFIXES = [""];
+let workingPrefix = "";
 
 function buildUrl(prefix, path, params) {
   const url = new URL(`${getGamesApiBase()}${prefix}${path}`);
