@@ -1,41 +1,16 @@
 /* ════════════════════════════════════════════════════════════════════
-   SHARX · Holiday Banner engine (v21) — "Happy Holidays" crayon + asli barf
+   SHARX · Holiday Banner engine (v26 MINIMAL) — halka, saaf, sundar
    ────────────────────────────────────────────────────────────────────
-   KOI IMAGE NAHI, koi Santa / snowman / ped nahi. Sab code se:
-
-   🖍  CRAYON LOOK
-      · Navy wax ki parat (tirchhe crayon strokes) jisme kaagaz ke daane
-        (paper tooth) jhaankte hain, kinaron pe halka vignette
-      · Sunehri crayon ka dohra frame + kono pe barf ke phool
-      · Bada "Merry Christmas" — cream crayon (Playfair), andar sunehri
-        hatching, terracotta 3D parchhai, navy kinara, wax ke chhed
-      · Neeche patli sunehri "HAPPY HOLIDAYS" (Cinzel, khuli spacing) —
-        dono taraf sunehri lakeer, heera aur holly ki tehni
-      · Peeche crayon ke taare timtimaate, sunehri chamak
-
-   ❄  ASLI BARF PHYSICS
-      · 4 gehraiyan: door ki dhool, beech ke flakes, paas ke 6-kone crystal,
-        camera ke saamne dhundhle bokeh
-      · Har flake: gravity → hawa ka drag (chhota flake hawa ke saath jaldi
-        mudta hai, bada der se) → terminal velocity
-      · Crystal patte ki tarah dolta hai (tilt oscillator): jhuka to side mein
-        sarakta hai aur tez girta hai, 3D mein ghoomta dikhta hai
-      · Hawa = turbulence + aage badhta jhonka + HAWA KA GRID: mouse jahan se
-        guzre wahan hawa ka bhanwar banta hai, flakes uske peeche ghoomte hain
-      · Barf LETTERS PE JAMTI HAI (asli daano ka simulation, 3px ka grid):
-        dher banta hai, zyada steep ho to khisakta hai, kinare se girke neeche
-        jaata hai, neeche zameen pe drift banti hai
-      · Claude jaisa: mouse se barf pe tezi se haath phero → jhad jaati hai;
-        dabake kheencho → barf ka gola banta hai (jitni barf uthao utna bada),
-        chhodo → phenk do (gravity + hawa ka drag), takraake bikharta hai aur
-        wahin dobara jam jaata hai. Phone pe tap = hawa ka "poof"
-      · Tez jhonke mein upar se barf udti hai (spindrift), zyada ho to dheere
-        pighalti hai
-
-   💡  LIGHTS KI LADI — verlet rassi: gravity, hawa, mouse se jhoolti hai
-
-   ⚡  Banner screen se bahar / tab chhupa / game khula → loop band.
-      Phone pe 30fps. html.lite ya reduce-motion → sirf ek sundar still.
+   · Gehra navy, beech mein halki garam roshni, patli sunehri kinari
+   · "Merry Christmas" — Great Vibes script, cream-sona, naram parchhai
+   · "HAPPY HOLIDAYS" — Cinzel, khuli spacing, dono taraf baarik sunehri
+     lakeer + chhota taara
+   · Naram gol barf (3 gehraiyan), hawa + jhonke + mouse ka bhanwar,
+     letters pe halki si barf ki parat, neeche patli drift
+   · Mouse: tezi se phero → barf jhadti hai; dabake kheencho → gola, chhodo
+     → phenko (gravity + drag), takraake bikhar ke phir jamti hai
+   · Koi lights / crystals / bokeh / 3D / hatch nahi → bahut halka
+   · Screen se bahar / tab chhupa → band. Phone 30fps. Lite/reduce-motion → still
 ════════════════════════════════════════════════════════════════════ */
 
 const TAU = Math.PI * 2;
@@ -77,7 +52,7 @@ const BULBS = [
 
 /* ─────────── fonts (Google Fonts se, na mile to Georgia) ─────────── */
 export const FONT_CSS =
-  "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,900&family=Cinzel:wght@700&display=swap";
+  "https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@600&display=swap";
 let fontsP = null;
 export function loadHolidayFonts() {
   if (fontsP) return fontsP;
@@ -86,8 +61,8 @@ export function loadHolidayFonts() {
     const to = setTimeout(done, 2200);
     const loadFaces = () =>
       Promise.all([
-        document.fonts.load('italic 900 80px "Playfair Display"'),
-        document.fonts.load('700 40px "Cinzel"'),
+        document.fonts.load('80px "Great Vibes"'),
+        document.fonts.load('600 40px "Cinzel"'),
       ])
         .catch(() => {})
         .then(() => {
@@ -112,8 +87,8 @@ export function loadHolidayFonts() {
   });
   return fontsP;
 }
-const F_TITLE = (px) => `italic 900 ${px}px "Playfair Display", "Didot", "Bodoni 72", Georgia, serif`;
-const F_CAPS = (px) => `700 ${px}px "Cinzel", "Trajan Pro", "Times New Roman", serif`;
+const F_TITLE = (px) => `${px}px "Great Vibes", "Snell Roundhand", "Apple Chancery", "Segoe Script", cursive`;
+const F_CAPS = (px) => `600 ${px}px "Cinzel", "Trajan Pro", "Times New Roman", serif`;
 
 /* ═════════════ SPRITES ═════════════ */
 function spriteDot(r, sc) {
@@ -396,107 +371,39 @@ function doodleFlake(g, x, y, r, col) {
   g.restore();
 }
 
+/* v26 MINIMAL: gehra navy, beech mein halki garam roshni, bahut halka daana,
+   aur ek patli sunehri kinari. Bas. */
 function buildBackground(W, H, DPR, mobile, layout) {
   const c = mk(W * DPR, H * DPR);
   const g = c.getContext("2d");
   g.scale(DPR, DPR);
-  const R = rng(9911);
-  /* 1. navy wax ki base */
   const base = g.createLinearGradient(0, 0, 0, H);
-  base.addColorStop(0, "#15233A");
-  base.addColorStop(0.55, NAVY);
-  base.addColorStop(1, "#24375A");
+  base.addColorStop(0, "#131F35");
+  base.addColorStop(0.6, "#1A2840");
+  base.addColorStop(1, "#22324F");
   g.fillStyle = base;
   g.fillRect(0, 0, W, H);
-  /* 2. tirchhe crayon strokes (wax ki parat) */
-  const shades = ["#26395C", "#132037", "#1F3152", "#2C4166", "#182842"];
-  const n = Math.floor((W * H) / (mobile ? 700 : 900));
-  g.lineCap = "round";
-  for (let i = 0; i < n; i++) {
-    const x = R() * (W + 80) - 40;
-    const y = R() * (H + 40) - 20;
-    const a = -0.42 + (R() - 0.5) * 0.25;
-    const L = 30 + R() * 110;
-    g.strokeStyle = shades[(R() * shades.length) | 0];
-    g.globalAlpha = 0.1 + R() * 0.16;
-    g.lineWidth = 3 + R() * 8;
-    g.beginPath();
-    g.moveTo(x, y);
-    g.quadraticCurveTo(x + Math.cos(a) * L * 0.5 + (R() - 0.5) * 6, y + Math.sin(a) * L * 0.5 + (R() - 0.5) * 6, x + Math.cos(a) * L, y + Math.sin(a) * L);
-    g.stroke();
-  }
-  g.globalAlpha = 1;
-  /* 3. title ke peeche garam sunehri roshni */
-  const gl = g.createRadialGradient(W / 2, layout.glowY, 0, W / 2, layout.glowY, Math.max(W, H) * 0.55);
-  gl.addColorStop(0, "rgba(197,165,106,0.22)");
-  gl.addColorStop(0.45, "rgba(224,105,79,0.07)");
-  gl.addColorStop(1, "rgba(197,165,106,0)");
+  const gl = g.createRadialGradient(W / 2, layout.glowY, 0, W / 2, layout.glowY, Math.max(W, H) * 0.5);
+  gl.addColorStop(0, "rgba(232,200,140,0.13)");
+  gl.addColorStop(1, "rgba(232,200,140,0)");
   g.fillStyle = gl;
   g.fillRect(0, 0, W, H);
-  /* 3b. door ki dhundhli roshniyan (bokeh) — garam sona, laal, hara */
-  const bok = ["255,200,110", "255,200,110", "255,120,95", "255,230,170"];
-  const nb = mobile ? 12 : 20;
-  for (let i = 0; i < nb; i++) {
-    const x = R() * W;
-    const y = H * 0.15 + R() * H * 0.75;
-    const r = (mobile ? 10 : 14) + R() * (mobile ? 22 : 34);
-    const c = bok[(R() * bok.length) | 0];
-    const a = 0.035 + R() * 0.055;
-    const gr = g.createRadialGradient(x, y, 0, x, y, r);
-    gr.addColorStop(0, `rgba(${c},${a})`);
-    gr.addColorStop(0.7, `rgba(${c},${a * 0.8})`);
-    gr.addColorStop(0.92, `rgba(${c},${a * 1.3})`);
-    gr.addColorStop(1, `rgba(${c},0)`);
-    g.fillStyle = gr;
-    g.beginPath();
-    g.arc(x, y, r, 0, TAU);
-    g.fill();
-  }
-  /* 4. paper tooth (crayon ke beech kaagaz jhaankta hai) */
-  const tt = toothTile(1, 41, "#E9DFC6", 0.05);
-  const pat = g.createPattern(tt, "repeat");
-  g.save();
-  g.rotate(-0.4);
-  g.globalAlpha = 0.16;
-  g.fillStyle = pat;
-  g.fillRect(-W, -H, W * 3, H * 3);
-  g.restore();
+  /* bahut halka film-grain (sasta: ek pattern fill) */
+  const tt = toothTile(1, 41, "#FFFFFF", 0.03);
+  g.globalAlpha = 0.05;
+  g.fillStyle = g.createPattern(tt, "repeat");
+  g.fillRect(0, 0, W, H);
   g.globalAlpha = 1;
-  /* 5. vignette */
-  const vg = g.createRadialGradient(W / 2, H * 0.5, Math.min(W, H) * 0.35, W / 2, H * 0.5, Math.max(W, H) * 0.75);
+  const vg = g.createRadialGradient(W / 2, H * 0.5, Math.min(W, H) * 0.4, W / 2, H * 0.5, Math.max(W, H) * 0.8);
   vg.addColorStop(0, "rgba(5,10,20,0)");
-  vg.addColorStop(1, "rgba(5,10,20,0.5)");
+  vg.addColorStop(1, "rgba(5,10,20,0.35)");
   g.fillStyle = vg;
   g.fillRect(0, 0, W, H);
-  /* 6. sunehri crayon frame (dohra) + kono pe barf ke phool */
-  const ins = mobile ? 9 : 12;
-  g.lineJoin = "round";
-  for (let k = 0; k < 2; k++) {
-    wobblyRect(g, ins, ins, W - ins * 2, H - ins * 2, R, 1.6);
-    g.strokeStyle = k ? "rgba(255,236,190,0.35)" : GOLD;
-    g.lineWidth = k ? 0.9 : 2.2;
-    g.globalAlpha = 0.9;
-    g.stroke();
-  }
-  const i2 = ins + (mobile ? 6 : 7);
-  wobblyRect(g, i2, i2, W - i2 * 2, H - i2 * 2, R, 1.2);
+  /* patli sunehri kinari */
+  const ins = mobile ? 10 : 14;
   g.strokeStyle = "rgba(197,165,106,0.55)";
   g.lineWidth = 1;
-  g.stroke();
-  g.globalAlpha = 1;
-  const fr = mobile ? 9 : 12;
-  for (const [x, y] of [
-    [i2 + 2, i2 + 2],
-    [W - i2 - 2, i2 + 2],
-    [i2 + 2, H - i2 - 2],
-    [W - i2 - 2, H - i2 - 2],
-  ]) {
-    g.fillStyle = NAVY;
-    g.beginPath();
-    g.arc(x, y, fr + 3, 0, TAU);
-    g.fill();
-    doodleFlake(g, x, y, fr, GOLD);
-  }
+  g.strokeRect(ins + 0.5, ins + 0.5, W - ins * 2 - 1, H - ins * 2 - 1);
   return c;
 }
 
@@ -608,206 +515,112 @@ const fontOf = (it) => (it.kind === "caps" ? F_CAPS(it.size) : F_TITLE(it.size))
    "HAPPY HOLIDAYS" (Cinzel, khuli spacing) — dono taraf sunehri lakeer + holly */
 function computeLayout(W, H, mobile, measure) {
   const L = { items: [] };
-  const top = H * (mobile ? 0.17 : 0.2); // upar lights ke liye jagah
-  const usable = H - top - H * 0.1;
   const fitCaps = (cs) => {
-    const need = capsWidth(measure, cs, "HAPPY HOLIDAYS") + cs * (mobile ? 11.5 : 9) + (mobile ? 60 : 80);
+    const need = capsWidth(measure, cs, "HAPPY HOLIDAYS") + cs * 8 + (mobile ? 50 : 80);
     return need > W ? cs * (W / need) : cs;
   };
   if (!mobile) {
-    let ts = Math.min(H * 0.32, W * 0.11);
+    let ts = Math.min(H * 0.44, W * 0.13);
     const tw = measure(F_TITLE(ts), "Merry Christmas");
-    if (tw > W * 0.82) ts *= (W * 0.82) / tw;
-    const cs = fitCaps(ts * 0.27);
-    const blockH = ts * 0.8 + cs * 2.6;
-    const y0 = top + (usable - blockH) / 2;
-    const tb = y0 + ts * 0.8;
+    if (tw > W * 0.78) ts *= (W * 0.78) / tw;
+    const cs = fitCaps(Math.max(12, ts * 0.15));
+    const blockH = ts * 0.72 + ts * 0.32 + cs * 1.2;
+    const y0 = (H - blockH) / 2 + H * 0.01;
+    const tb = y0 + ts * 0.72;
     L.items.push({ kind: "title", text: "Merry Christmas", size: ts, x: W / 2, y: tb });
-    L.items.push({ kind: "caps", text: "HAPPY HOLIDAYS", size: cs, x: W / 2, y: tb + ts * 0.28 + cs * 1.55 });
-    L.glowY = tb - ts * 0.3;
+    L.items.push({ kind: "caps", text: "HAPPY HOLIDAYS", size: cs, x: W / 2, y: tb + ts * 0.32 + cs });
+    L.glowY = tb - ts * 0.25;
   } else {
-    let ts = Math.min(W * 0.21, usable * 0.3);
+    let ts = Math.min(W * 0.27, H * 0.3);
     const tw = measure(F_TITLE(ts), "Christmas");
-    if (tw > W * 0.84) ts *= (W * 0.84) / tw;
-    const cs = fitCaps(ts * 0.3);
-    const blockH = ts * 0.8 * 2 + ts * 0.15 + cs * 2.8;
-    const y0 = top + (usable - blockH) / 2;
-    const b1 = y0 + ts * 0.8;
-    const b2 = b1 + ts * 0.98;
-    L.items.push({ kind: "title", text: "Merry", size: ts, x: W / 2, y: b1 });
-    L.items.push({ kind: "title", text: "Christmas", size: ts, x: W / 2, y: b2 });
-    L.items.push({ kind: "caps", text: "HAPPY HOLIDAYS", size: cs, x: W / 2, y: b2 + ts * 0.3 + cs * 1.6 });
-    L.glowY = (b1 + b2) / 2 - ts * 0.3;
+    if (tw > W * 0.8) ts *= (W * 0.8) / tw;
+    const cs = fitCaps(Math.max(11, ts * 0.17));
+    const blockH = ts * 0.72 + ts * 0.82 + ts * 0.32 + cs * 1.2;
+    const y0 = (H - blockH) / 2;
+    const b1 = y0 + ts * 0.72;
+    const b2 = b1 + ts * 0.82;
+    L.items.push({ kind: "title", text: "Merry", size: ts, x: W / 2 - ts * 0.35, y: b1 });
+    L.items.push({ kind: "title", text: "Christmas", size: ts, x: W / 2 + ts * 0.1, y: b2 });
+    L.items.push({ kind: "caps", text: "HAPPY HOLIDAYS", size: cs, x: W / 2, y: b2 + ts * 0.34 + cs });
+    L.glowY = (b1 + b2) / 2 - ts * 0.25;
   }
   return L;
 }
 
-/* crayon lettering → {art (DPR), mask (1x alpha)} */
+/* v26 MINIMAL lettering: cream script + patli sunehri caps, naram parchhai,
+   beech mein ek baarik sunehri lakeer aur chhota taara. Koi 3D/hatch/glitter nahi. */
 function buildLettering(W, H, DPR, mobile, layout) {
   const art = mk(W * DPR, H * DPR);
   const ag = art.getContext("2d");
   ag.scale(DPR, DPR);
   const mask = mk(W, H);
   const mg = mask.getContext("2d");
-  const R = rng(5150);
-  const tooth = toothTile(1, 73, "#000", 0.09);
   for (const it of layout.items) {
     const isT = it.kind === "title";
-    const font = fontOf(it);
     const s = it.size;
-    /* fill layer (shading sirf letter ke andar) */
-    const lay = mk(W * DPR, H * DPR);
-    const lg = lay.getContext("2d");
-    lg.scale(DPR, DPR);
-    lg.font = font;
-    lg.textBaseline = "alphabetic";
-    const capH = isT ? s * 0.8 : s * 0.72;
-    const fill = lg.createLinearGradient(0, it.y - capH, 0, it.y + s * 0.1);
-    /* sone ki panni (gold foil): roshni ki patti beech mein, neeche gehra sona */
-    fill.addColorStop(0, "#FFF8DC");
-    fill.addColorStop(0.18, "#FCE7A6");
-    fill.addColorStop(0.42, "#E9BF62");
-    fill.addColorStop(0.52, "#FFF1C2");
-    fill.addColorStop(0.62, "#E2B254");
-    fill.addColorStop(0.85, "#B98431");
-    fill.addColorStop(1, "#8E6022");
-    lg.fillStyle = fill;
-    eachChar(lg, it, (ch, x) => lg.fillText(ch, x, it.y));
-    lg.globalCompositeOperation = "source-atop";
-    /* crayon hatching: neeche ghana sunehri, upar safed chamak */
-    lg.lineCap = "round";
-    const step = isT ? 3.4 : 2.6;
-    for (let x = it.x - W * 0.5; x < it.x + W * 0.5; x += step) {
-      const j = (R() - 0.5) * 1.5;
-      lg.strokeStyle = isT ? "rgba(150,100,30,0.32)" : "rgba(120,80,25,0.32)";
-      lg.lineWidth = isT ? 1 + R() * 0.9 : 0.7 + R() * 0.5;
-      lg.beginPath();
-      lg.moveTo(x + j, it.y + s * 0.12);
-      lg.lineTo(x + j + capH * 0.28, it.y - capH * 0.4 - R() * capH * 0.12);
-      lg.stroke();
-      if (R() < 0.6) {
-        lg.strokeStyle = "rgba(255,255,255,0.42)";
-        lg.lineWidth = isT ? 0.8 + R() * 0.7 : 0.6;
-        lg.beginPath();
-        lg.moveTo(x + j, it.y - capH * 0.55);
-        lg.lineTo(x + j + capH * 0.2, it.y - capH * 0.98);
-        lg.stroke();
-      }
+    for (const g of [ag, mg]) {
+      g.font = fontOf(it);
+      g.textBaseline = "alphabetic";
     }
-    /* chamakti panni: chhote safed daane */
-    lg.fillStyle = "rgba(255,255,255,0.85)";
-    const tw0 = W;
-    const nGl = Math.floor((isT ? 0.9 : 0.5) * tw0);
-    for (let k = 0; k < nGl; k++) {
-      const gx = it.x - tw0 / 2 + R() * tw0;
-      const gy = it.y - capH * 1.05 + R() * capH * 1.3;
-      const r = R() < 0.9 ? 0.6 : 1.2;
-      lg.globalAlpha = 0.35 + R() * 0.6;
-      lg.fillRect(gx, gy, r, r);
-    }
-    lg.globalAlpha = 1;
-    /* andar ki patli roshni ki lakeer (upar-baayein kinare pe) */
-    lg.strokeStyle = "rgba(255,252,235,0.9)";
-    lg.lineWidth = Math.max(1, s * (isT ? 0.014 : 0.03));
-    lg.lineJoin = "round";
-    eachChar(lg, it, (ch, x) => lg.strokeText(ch, x - s * 0.012, it.y - s * 0.016));
-    /* wax ke chhed (paper tooth) */
-    lg.globalCompositeOperation = "destination-out";
-    lg.globalAlpha = isT ? 0.3 : 0.2;
-    lg.fillStyle = lg.createPattern(tooth, "repeat");
-    lg.fillRect(0, 0, W, H);
-    lg.globalAlpha = 1;
-    lg.globalCompositeOperation = "source-over";
-
-    /* art: 3D parchhai → navy kinara → fill layer */
-    ag.font = font;
-    ag.textBaseline = "alphabetic";
-    ag.lineJoin = "round";
-    /* garam sunehri chamak letters ke peeche */
+    /* naram parchhai (gehraai) */
     ag.save();
-    ag.shadowColor = isT ? "rgba(255,196,98,0.55)" : "rgba(255,196,98,0.35)";
-    ag.shadowBlur = s * (isT ? 0.35 : 0.5);
-    ag.fillStyle = "rgba(255,196,98,0.25)";
+    ag.shadowColor = "rgba(3,8,18,0.55)";
+    ag.shadowBlur = s * (isT ? 0.08 : 0.2);
+    ag.shadowOffsetY = s * (isT ? 0.03 : 0.06);
+    if (isT) {
+      const fill = ag.createLinearGradient(0, it.y - s * 0.75, 0, it.y + s * 0.3);
+      fill.addColorStop(0, "#FFF7E6");
+      fill.addColorStop(0.6, "#F3E3C0");
+      fill.addColorStop(1, "#E2C58C");
+      ag.fillStyle = fill;
+    } else {
+      ag.fillStyle = "#D8B977";
+    }
     eachChar(ag, it, (ch, x) => ag.fillText(ch, x, it.y));
     ag.restore();
-    /* 3D: gehre laal (title) / navy (caps) ki parten — paas wali roshan, door wali gehri */
-    const off = isT ? s * 0.06 : s * 0.08;
-    const steps = isT ? 7 : 4;
-    ag.lineWidth = s * (isT ? 0.07 : 0.08);
-    for (let k = steps; k >= 1; k--) {
-      const t = k / steps;
-      const dx = off * t;
-      const col = isT
-        ? `rgb(${Math.round(150 - t * 70)},${Math.round(42 - t * 22)},${Math.round(34 - t * 16)})`
-        : `rgb(${Math.round(30 - t * 18)},${Math.round(42 - t * 24)},${Math.round(62 - t * 30)})`;
-      ag.fillStyle = col;
-      ag.strokeStyle = col;
-      eachChar(ag, it, (ch, x) => {
-        ag.strokeText(ch, x + dx, it.y + dx * 1.15);
-        ag.fillText(ch, x + dx, it.y + dx * 1.15);
-      });
-    }
-    ag.strokeStyle = INK;
-    ag.lineWidth = s * (isT ? 0.065 : 0.075);
-    eachChar(ag, it, (ch, x) => ag.strokeText(ch, x + 0.6, it.y + 0.4));
-    ag.lineWidth = s * (isT ? 0.05 : 0.055);
-    eachChar(ag, it, (ch, x) => ag.strokeText(ch, x - 0.5, it.y - 0.3));
-    ag.drawImage(lay, 0, 0, W, H);
-    /* mask (barf ispe jamegi) */
-    mg.font = font;
-    mg.textBaseline = "alphabetic";
-    mg.lineJoin = "round";
+    /* barf ke liye mask (thoda mota, taaki patli likhai pe bhi barf tike) */
     mg.fillStyle = "#000";
     mg.strokeStyle = "#000";
-    mg.lineWidth = s * (isT ? 0.06 : 0.07);
+    mg.lineJoin = "round";
+    mg.lineWidth = isT ? s * 0.025 : s * 0.05;
     eachChar(mg, it, (ch, x) => {
       mg.fillText(ch, x, it.y);
       mg.strokeText(ch, x, it.y);
     });
   }
-  /* "HAPPY HOLIDAYS" ke dono taraf: sunehri crayon lakeer → chhota taara → holly */
+  /* title aur caps ke beech: dono taraf baarik sunehri lakeer + chhota 4-kone taara */
   const cap = layout.items[layout.items.length - 1];
   ag.font = F_CAPS(cap.size);
   const cw = capsWidth((f, t) => {
     ag.font = f;
     return ag.measureText(t).width;
   }, cap.size, cap.text);
-  const cy = cap.y - cap.size * 0.36;
-  const gap = cap.size * 0.9;
-  const len = cap.size * (mobile ? 2.2 : 3.2);
-  const hs = cap.size / (mobile ? 22 : 24);
+  const cy = cap.y - cap.size * 0.38;
+  const gap = cap.size * 1.0;
+  const len = cap.size * (mobile ? 2.4 : 3.6);
   for (const sgn of [-1, 1]) {
-    const x0 = cap.x + sgn * (cw / 2 + gap);
+    const x0 = cap.x + sgn * (cw / 2 + gap * 1.7);
     const x1 = x0 + sgn * len;
-    ag.lineCap = "round";
-    for (const [w, col, dy] of [
-      [3.2, "rgba(11,19,32,0.9)", 0.8],
-      [1.8, GOLD, 0],
-      [0.7, "rgba(255,240,200,0.7)", -0.5],
-    ]) {
-      ag.strokeStyle = col;
-      ag.lineWidth = w;
-      ag.beginPath();
-      ag.moveTo(x0, cy + dy);
-      ag.quadraticCurveTo((x0 + x1) / 2, cy + dy + (R() - 0.5) * 1.4, x1, cy + dy);
-      ag.stroke();
-    }
-    /* beech mein chhota heera */
-    const dxm = x0 + sgn * len * 0.5;
-    ag.fillStyle = GOLD;
-    ag.strokeStyle = INK;
-    ag.lineWidth = 1.2;
+    const gr = ag.createLinearGradient(x0, 0, x1, 0);
+    gr.addColorStop(0, "rgba(216,185,119,0.9)");
+    gr.addColorStop(1, "rgba(216,185,119,0)");
+    ag.strokeStyle = gr;
+    ag.lineWidth = 1;
     ag.beginPath();
-    const dsz = cap.size * 0.16 + 1.5;
-    ag.moveTo(dxm, cy - dsz);
-    ag.lineTo(dxm + dsz * 0.75, cy);
-    ag.lineTo(dxm, cy + dsz);
-    ag.lineTo(dxm - dsz * 0.75, cy);
+    ag.moveTo(x0, cy + 0.5);
+    ag.lineTo(x1, cy + 0.5);
+    ag.stroke();
+    const sx = cap.x + sgn * (cw / 2 + gap * 0.85);
+    const r = cap.size * 0.28;
+    ag.fillStyle = "#E6CB8E";
+    ag.beginPath();
+    for (let k = 0; k < 8; k++) {
+      const a = (k * Math.PI) / 4 - Math.PI / 2;
+      const rr = k % 2 ? r * 0.28 : r;
+      ag.lineTo(sx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+    }
     ag.closePath();
     ag.fill();
-    ag.stroke();
-    /* bahar ke sire pe holly */
-    for (const g of [ag, mg]) drawHolly(g, x1 + sgn * 4 * hs, cy - 2 * hs, hs, sgn < 0, R);
   }
   return { art, mask };
 }
@@ -871,7 +684,7 @@ export function startHoliday(canvas, host, bgCanvas, opts = {}) {
   const LAYERS = [
     { kind: "dot", rMin: 0.7, rMax: 1.4, vt: [20, 34], k: 2.8, wind: 0.7, air: 0.6, alpha: 0.5, land: false },
     { kind: "dot", rMin: 1.5, rMax: 2.6, vt: [36, 58], k: 2.0, wind: 0.9, air: 0.85, alpha: 0.88, land: true },
-    { kind: "crystal", rMin: 3.6, rMax: 6, vt: [48, 78], k: 1.25, wind: 1, air: 1, alpha: 0.96, land: true },
+    { kind: "dot", rMin: 2.7, rMax: 3.6, vt: [46, 70], k: 1.35, wind: 1, air: 1, alpha: 0.95, land: true },
     { kind: "bokeh", rMin: 10, rMax: 18, vt: [70, 105], k: 0.9, wind: 1.25, air: 1.2, alpha: 0.28, land: false },
   ];
 
@@ -977,7 +790,7 @@ export function startHoliday(canvas, host, bgCanvas, opts = {}) {
       for (let y = 1; y < gh - 1; y++) {
         const i = y * gw + x;
         if (solid[i] && !solid[i - gw]) {
-          const d = y > subRow ? 1 : Math.max(1, Math.round(1.4 + Math.sin(x * 0.21) * 0.8 + Math.sin(x * 0.07 + 2) * 0.6 + R() * 0.7));
+          const d = R() < 0.75 ? 1 : 0;
           for (let k = 1; k <= d; k++) {
             const j = i - k * gw;
             if (j < 0 || solid[j]) break;
@@ -987,7 +800,7 @@ export function startHoliday(canvas, host, bgCanvas, opts = {}) {
         }
       }
       /* neeche zameen ki drift */
-      const dh = Math.round((mobile ? 4 : 5) + Math.sin(x * 0.045) * 2 + Math.sin(x * 0.13 + 1) * 1.2 + R() * 0.7);
+      const dh = Math.round(3 + Math.sin(x * 0.045) * 1.3 + Math.sin(x * 0.13 + 1) * 0.8 + R() * 0.5);
       for (let k = 1; k <= dh; k++) {
         const j = (gh - 1 - k) * gw + x;
         if (!solid[j] && !snow[j]) {
@@ -1241,8 +1054,7 @@ export function startHoliday(canvas, host, bgCanvas, opts = {}) {
   /* ── flakes ── */
   const pickLayer = () => {
     const r = Math.random();
-    if (!mobile && r > 0.988) return 3;
-    return r < 0.42 ? 0 : r < 0.8 ? 1 : 2;
+    return r < 0.45 ? 0 : r < 0.85 ? 1 : 2; // v26: koi bokeh nahi (halka, saaf)
   };
   const spawn = (p, top) => {
     const L = LAYERS[p.l];
@@ -1266,7 +1078,7 @@ export function startHoliday(canvas, host, bgCanvas, opts = {}) {
     p.py = p.y;
   };
   const syncFlakes = () => {
-    const n = Math.round(clamp((W * H) / (mobile ? 3200 : 2700), 70, 300));
+    const n = Math.round(clamp((W * H) / (mobile ? 4200 : 3800), 60, 190)); // v26: kam, naram
     flakes = [];
     for (let i = 0; i < n; i++) {
       const p = { l: pickLayer() };
@@ -1350,22 +1162,16 @@ export function startHoliday(canvas, host, bgCanvas, opts = {}) {
   const buildStars = () => {
     const R = rng(808);
     stars = [];
-    const n = mobile ? 10 : 18;
+    const n = mobile ? 12 : 22;
     const tb = layout.textBox;
     let guard = 0;
     while (stars.length < n && guard++ < 400) {
       const x = 30 + R() * (W - 60);
       const y = H * 0.16 + R() * H * 0.7;
       if (x > tb.x0 - 20 && x < tb.x1 + 20 && y > tb.y0 - 16 && y < tb.y1 + 16) continue;
-      stars.push({ x, y, s: 0.45 + R() * 0.55, k: (R() * 4) | 0, ph: R() * TAU, sp: 0.6 + R() * 1.2, dot: R() < 0.35 });
+      stars.push({ x, y, s: 0.3 + R() * 0.5, k: 0, ph: R() * TAU, sp: 0.5 + R() * 1.0, dot: true });
     }
-    sparks = [];
-    const tt = layout.items[0];
-    const tw = itemWidth(measure, tt);
-    sparks.push({ x: tt.x - tw / 2 - tt.size * 0.12, y: tt.y - tt.size * 0.72, s: tt.size / 90, ph: 0 });
-    sparks.push({ x: tt.x + tw / 2 + tt.size * 0.05, y: tt.y - tt.size * 0.18, s: tt.size / 120, ph: 2.1 });
-    const last = layout.items[layout.items.length - 1];
-    sparks.push({ x: last.x - itemWidth(measure, last) / 2 - last.size * 0.4, y: last.y - last.size * 1.4, s: last.size / 50, ph: 4.2 });
+    sparks = []; // v26 minimal: koi badi chamak nahi
   };
 
   /* ── pointer (mouse / ungli) ── */
@@ -1441,6 +1247,11 @@ export function startHoliday(canvas, host, bgCanvas, opts = {}) {
   const drawFlake = (p, L) => {
     if (L.kind === "dot") {
       const spr = SP.dot[p.r < 1.3 ? 0 : p.r < 2.1 ? 1 : 2];
+      if (p.r > 3) {
+        const d = p.r * 3;
+        ctx.drawImage(SP.dot[2], p.x - d / 2, p.y - d / 2, d, d);
+        return;
+      }
       const d = p.r * 3;
       ctx.drawImage(spr, p.x - d / 2, p.y - d / 2, d, d);
     } else if (L.kind === "crystal") {
@@ -1521,9 +1332,9 @@ export function startHoliday(canvas, host, bgCanvas, opts = {}) {
       const a = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph));
       ctx.globalAlpha = a;
       if (s.dot) {
-        ctx.fillStyle = "#E9CF95";
+        ctx.fillStyle = "#EAD9B0";
         ctx.beginPath();
-        ctx.arc(s.x, s.y, 1.6 * s.s + 0.6, 0, TAU);
+        ctx.arc(s.x, s.y, 1.1 * s.s + 0.4, 0, TAU);
         ctx.fill();
       } else {
         const d = 22 * s.s;
@@ -1610,7 +1421,7 @@ export function startHoliday(canvas, host, bgCanvas, opts = {}) {
     buildGrid();
     buildAir();
     syncFlakes();
-    buildRopes();
+    ropes = []; // v26 minimal: lights ki ladi nahi
     buildStars();
     grains.length = 0;
     puffs.length = 0;
@@ -1728,7 +1539,7 @@ export function startHoliday(canvas, host, bgCanvas, opts = {}) {
           const i = gy * gw + gx;
           /* sirf tab jame jab khaali jagah ho aur neeche sahara (letter / barf) */
           if (isFree(i) && !isFree(i + gw)) {
-            const maxD = gy > gh - 14 ? 8 : gy > subRow ? 2 : 3;
+            const maxD = gy > gh - 10 ? 5 : 1; // letters pe bas halki si parat
             if (putSnow(gx, gy, maxD) && L.kind === "crystal") putSnow(gx + (Math.random() < 0.5 ? -1 : 1), gy, maxD);
             spawn(p, true);
             continue;
@@ -1757,7 +1568,7 @@ export function startHoliday(canvas, host, bgCanvas, opts = {}) {
         if (gy >= gh - 1 || gx <= 0 || gx >= gw - 1) continue;
         const ii = gy * gw + gx;
         if (!isFree(ii + gw) || !isFree(ii)) {
-          putSnow(gx, gy, gy > gh - 14 ? 9 : gy > subRow ? 2 : 4);
+          putSnow(gx, gy, gy > gh - 10 ? 6 : 1);
           grains.splice(i, 1);
         }
       }
@@ -1869,7 +1680,7 @@ export function startHoliday(canvas, host, bgCanvas, opts = {}) {
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "low"; // bilinear: GPU pe sabse sasta
     ctx.drawImage(snowCv, 0, 0, gw * CS, gh * CS);
-    drawGlints();
+
     /* daane */
     const gs = SP.dot[1];
     for (const g of grains) ctx.drawImage(gs, g.x - 2.6, g.y - 2.6, 5.2, 5.2);
